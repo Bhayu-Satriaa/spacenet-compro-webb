@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpaceNet — PT Space Network Mediatama</title>
+  <meta name="description"
+    content="PT Space Network Mediatama — We Build With Pride. Established in 2024, Samarinda - East Kalimantan." />
+  <link rel="icon" href="assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: { 950: '#141b33', 900: '#1b2442', 800: '#222c50', 700: '#2b3760' },
+            brand: { 400: '#3fb2f5', 500: '#1e9be6', 600: '#1683c7' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .dots-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    .slide {
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .slide:not(.active) {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .skew-frame {
+      clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-navy-950 font-sans text-slate-300 antialiased">
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="top" class="sticky top-0 z-50 border-b border-white/5 bg-navy-950/85 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+      <a href="#top" class="shrink-0">
+        <img src="assets/logo-white.png" alt="SpaceNet — PT Space Network Mediatama" class="h-10 w-auto" />
+      </a>
+
+      <ul class="hidden items-center gap-1 text-[15px] lg:flex">
+        <li><a href="#top"
+            class="border-b-2 border-brand-500 bg-brand-500/15 px-4 py-2 font-semibold text-white">Home</a></li>
+        <li><a href="#about" class="px-4 py-2 text-slate-200 hover:text-white">About</a></li>
+        <li><a href="#services" class="px-4 py-2 text-slate-200 hover:text-white">Services</a></li>
+        <li><a href="#team" class="px-4 py-2 text-slate-200 hover:text-white">Team</a></li>
+      </ul>
+
+      <div class="hidden items-center gap-6 lg:flex">
+        <div class="flex items-center gap-3">
+          <span class="grid h-9 w-9 place-items-center rounded-full bg-white text-brand-600">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
+            </svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-xs text-slate-400">Call for more info</span>
+            <span class="block font-bold text-white">+62 811-585-255</span>
+          </span>
+        </div>
+        <a href="#contact" class="bg-brand-500 px-6 py-2.5 font-semibold text-white transition hover:bg-brand-600">Let's
+          Talk</a>
+      </div>
+
+      <button id="menuBtn" class="text-white lg:hidden" aria-label="Open menu">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden border-t border-white/5 px-6 pb-4 lg:hidden">
+      <a href="#about" class="block py-2 text-slate-200">About</a>
+      <a href="#services" class="block py-2 text-slate-200">Services</a>
+      <a href="#team" class="block py-2 text-slate-200">Team</a>
+      <a href="#contact" class="mt-2 inline-block bg-brand-500 px-5 py-2 font-semibold text-white">Let's Talk</a>
+    </div>
+  </header>
+
+  <!-- ===== HERO (slider) ===== -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-navy-900 to-navy-800">
+    <div class="dots-bg absolute inset-0"></div>
+    <div class="relative mx-auto max-w-6xl px-6 py-20 lg:py-24">
+      <div id="slider" class="relative min-h-[600px] lg:min-h-[420px]">
+
+        <!-- slide 1 : cover -->
+        <div class="slide active grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p class="mb-4 tracking-[0.3em] text-brand-400">COMPANY PROFILE</p>
+            <h1 class="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-[54px]">PT Space Network
+              Mediatama</h1>
+            <p class="mt-3 text-2xl font-semibold text-brand-400">We Build With Pride</p>
+            <p class="mt-5 max-w-md text-sm leading-relaxed text-slate-300">Established in 2024<br />Samarinda - East
+              Kalimantan</p>
+            <div class="mt-10 flex items-center gap-8">
+              <a href="#about"
+                class="inline-flex items-center gap-3 bg-brand-500 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-600">See
+                details <span aria-hidden="true">↘</span></a>
+              <button class="next-slide inline-flex items-center gap-2 text-slate-200 hover:text-white">Next Slide <span
+                  aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <img src="assets/hero-field-team.jpg" alt="SpaceNet field technicians on site"
+            class="aspect-[4/3] w-full rounded-3xl object-cover" />
+        </div>
+
+        <!-- slide 2 : MSP -->
+        <div class="slide grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p class="mb-4 tracking-[0.3em] text-brand-400">MANAGE SERVICE PROVIDER</p>
+            <h2 class="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-[54px]">Secure, Scalable &amp;
+              Dependable Technology</h2>
+            <p class="mt-6 max-w-md text-sm leading-relaxed text-slate-300">Our Managed Service Provider (MSP) services
+              deliver comprehensive IT infrastructure and network management solutions to support reliable and efficient
+              business operations.</p>
+            <div class="mt-10 flex items-center gap-8">
+              <a href="#services"
+                class="inline-flex items-center gap-3 bg-brand-500 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-600">See
+                details <span aria-hidden="true">↘</span></a>
+              <button class="next-slide inline-flex items-center gap-2 text-slate-200 hover:text-white">Next Slide <span
+                  aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <img src="assets/msp-team.jpg" alt="SpaceNet MSP team" class="aspect-[4/3] w-full rounded-3xl object-cover" />
+        </div>
+
+        <!-- slide 3 : SpaceHost -->
+        <div class="slide grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p class="mb-4 tracking-[0.3em] text-brand-400">SPACEHOST</p>
+            <h2 class="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-[54px]">Cloud, VPS &amp; AI for
+              the Future</h2>
+            <p class="mt-6 max-w-md text-sm leading-relaxed text-slate-300">VPS rental, LLM &amp; AI provider and
+              agentic AI solutions to power the next generation of your business.</p>
+            <div class="mt-10 flex items-center gap-8">
+              <a href="#spacehost"
+                class="inline-flex items-center gap-3 bg-brand-500 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-600">See
+                details <span aria-hidden="true">↘</span></a>
+              <button class="next-slide inline-flex items-center gap-2 text-slate-200 hover:text-white">Next Slide <span
+                  aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <img src="assets/fiber-blue.jpg" alt="Network infrastructure"
+            class="aspect-[4/3] w-full rounded-3xl object-cover" />
+        </div>
+      </div>
+
+      <div id="dots" class="mt-8 flex justify-end gap-1.5">
+        <button class="dot h-1.5 w-8 rounded-full bg-brand-500 transition-all" aria-label="Slide 1"></button>
+        <button class="dot h-1.5 w-1.5 rounded-full bg-white transition-all" aria-label="Slide 2"></button>
+        <button class="dot h-1.5 w-1.5 rounded-full bg-white transition-all" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPANY PROFILE 2026 BANNER ===== -->
+  <section class="relative overflow-hidden">
+    <img src="assets/field-blue.jpg" alt="" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-brand-600/70"></div>
+    <div class="relative mx-auto flex max-w-6xl flex-col items-center px-6 py-16 text-center">
+      <img src="assets/logo-white.png" alt="SpaceNet" class="h-12 w-auto" />
+      <p class="mt-6 text-3xl font-bold tracking-wide text-white md:text-4xl">Company Profile 2026</p>
+      <p class="mt-3 text-white/85">www.spacenetworkmediatama.com</p>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="mx-auto max-w-6xl px-6 py-24">
+    <div class="grid items-center gap-14 lg:grid-cols-5">
+      <div class="lg:col-span-3">
+        <p class="mb-3 text-sm tracking-wide text-brand-400">COMPANY PROFILE</p>
+        <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl">About The Company</h2>
+        <div class="mt-8 space-y-4 text-[15px] leading-relaxed">
+          <p>Established in 2024, <strong class="text-white">PT Space Network Mediatama</strong> was founded with a
+            vision to drive innovation, build meaningful connections, and create endless opportunities through
+            technology and digital connectivity.</p>
+          <p>Our journey began in 2024 under the leadership of our founder and CEO, <strong class="text-white">Muhammad
+              Muhaeminan</strong>. Built upon the values of integrity, innovation, and continuous growth, PT Space
+            Network Mediatama is committed to delivering reliable network solutions and contributing to the advancement
+            of digital technology.</p>
+          <p>The name Space Network Mediatama reflects our philosophy of limitless possibilities and continuous
+            progress. Inspired by a rocket launching into outer space, it symbolizes our determination to keep moving
+            forward, reaching greater heights, overcoming challenges, and exploring new opportunities beyond boundaries.
+          </p>
+          <p>Just as a rocket rises higher toward the vast universe, we believe that growth has no limits. With a strong
+            commitment to excellence, innovation, and customer satisfaction, PT Space Network Mediatama aspires to
+            become a trusted company that connects people, empowers communities, and builds a better digital future.</p>
+        </div>
+      </div>
+      <img src="assets/fiber-blue.jpg" alt="Fiber optic network"
+        class="h-full max-h-[520px] w-full rounded-3xl object-cover lg:col-span-2" />
+    </div>
+  </section>
+
+  <!-- ===== VISION & MISSION ===== -->
+  <section class="bg-navy-900 py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2">
+      <img src="assets/office.jpg" alt="SpaceNet office" class="aspect-[4/3] w-full rounded-3xl object-cover" />
+      <div>
+        <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl">Vision &amp; Mission</h2>
+        <h3 class="mt-8 text-xl font-bold text-white">Our Vision</h3>
+        <p class="mt-3 text-[15px] leading-relaxed">We are committed to delivering exceptional quality at affordable
+          prices, ensuring reliable solutions without compromising excellence.</p>
+        <h3 class="mt-8 text-xl font-bold text-white">Our Mision</h3>
+        <ul class="mt-4 space-y-3 text-[15px]">
+          <li class="flex gap-3"><span class="text-brand-400">✦</span>Delivering high-quality internet services at
+            affordable prices.</li>
+          <li class="flex gap-3"><span class="text-brand-400">✦</span>Providing fast, stable, and reliable connectivity.
+          </li>
+          <li class="flex gap-3"><span class="text-brand-400">✦</span>Prioritizing customer satisfaction through
+            excellent service.</li>
+          <li class="flex gap-3"><span class="text-brand-400">✦</span>Continuously innovating to connect a better
+            digital future.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KEY FACTORS ===== -->
+  <section class="mx-auto max-w-6xl px-6 py-24">
+    <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl">Key Factors</h2>
+    <div class="mt-12 grid gap-5 md:grid-cols-2">
+      <div class="flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
+        <img src="assets/icon-quality.png" alt="" class="h-16 w-16 shrink-0 object-contain" />
+        <div>
+          <p class="text-lg font-semibold text-white">Quality</p>
+          <p class="mt-1 text-sm leading-relaxed">We are committed to delivering high-quality internet services through
+            stable connections, reliable performance, and continuous improvements to ensure customer satisfaction.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
+        <img src="assets/icon-relations.png" alt="" class="h-16 w-16 shrink-0 object-contain" />
+        <div>
+          <p class="text-lg font-semibold text-white">Relations</p>
+          <p class="mt-1 text-sm leading-relaxed">We believe that trust and communication are the foundation of strong
+            relationships. We strive to build lasting connections with our customers, partners, and communities.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
+        <img src="assets/icon-alignment.png" alt="" class="h-16 w-16 shrink-0 object-contain" />
+        <div>
+          <p class="text-lg font-semibold text-white">Alignment</p>
+          <p class="mt-1 text-sm leading-relaxed">We believe that quality and affordability should go hand in hand. By
+            aligning innovation, performance, and customer needs, we strive to deliver the best internet experience.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
+        <img src="assets/icon-affordability.png" alt="" class="h-16 w-16 shrink-0 object-contain" />
+        <div>
+          <p class="text-lg font-semibold text-white">Affordability</p>
+          <p class="mt-1 text-sm leading-relaxed">We are dedicated to providing high-quality internet services at
+            competitive and affordable prices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES (SpaceNet) ===== -->
+  <section id="services" class="bg-navy-900 py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <p class="mb-3 text-sm tracking-wide text-brand-400">OUR SERVICES</p>
+      <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl">Spacenet Internet Service
+        Provider</h2>
+
+      <!-- MSP -->
+      <div class="mt-14 grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <h3 class="text-2xl font-bold text-white">Manage Service Provider</h3>
+          <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
+            <p>Our Managed Service Provider (MSP) services deliver comprehensive IT infrastructure and network
+              management solutions to support reliable and efficient business operations.</p>
+            <p>Through proactive monitoring, preventive maintenance, and professional technical support, we ensure
+              network stability, optimal performance, and efficient resolution of technical issues.</p>
+            <p>Our experienced team provides integrated solutions, including network management, infrastructure
+              maintenance, and continuous service optimization to minimize operational disruptions.</p>
+            <p>With a commitment to reliability, efficiency, and service excellence, PT Space Network Mediatama empowers
+              businesses with secure, scalable, and dependable technology solutions.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <img src="assets/msp-pole.jpg" alt="Technician working on a pole"
+            class="skew-frame aspect-[4/3] w-full object-cover" />
+          <img src="assets/msp-cable.jpg" alt="Fiber cable installation"
+            class="skew-frame aspect-[4/3] w-full object-cover" />
+          <img src="assets/msp-team.jpg" alt="SpaceNet MSP team"
+            class="skew-frame col-span-2 aspect-[16/7] w-full object-cover" />
+        </div>
+      </div>
+
+      <!-- NOC -->
+      <div class="mt-20 grid items-center gap-12 lg:grid-cols-2">
+        <img src="assets/noc.jpg" alt="Network Operations Center team"
+          class="skew-frame order-last aspect-[16/10] w-full object-cover lg:order-first" />
+        <div>
+          <h3 class="text-2xl font-bold text-white">Network Operations Center</h3>
+          <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
+            <p>Our Network Operations Center (NOC) Team plays a critical role in monitoring, managing, and maintaining
+              the stability and performance of our network infrastructure.</p>
+            <p>Through continuous network monitoring and real-time analysis, our dedicated team proactively identifies
+              potential issues, responds to network disruptions, and ensures efficient problem resolution.</p>
+            <p>Working closely with our field technical team, the NOC ensures seamless coordination, minimizes downtime,
+              and maintains optimal network performance.</p>
+            <p>With a strong commitment to reliability and operational excellence, we strive to deliver uninterrupted
+              connectivity and a consistently high-quality internet experience for our customers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPACEHOST ===== -->
+  <section id="spacehost" class="relative overflow-hidden py-24">
+    <div class="dots-bg absolute inset-0"></div>
+    <div class="relative mx-auto max-w-6xl px-6">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="mb-3 text-sm tracking-wide text-brand-400">OUR SUBSIDIARY</p>
+          <h2 class="text-3xl font-bold text-white md:text-4xl">Space<span class="text-brand-500">Host</span> — cloud
+            &amp; AI infrastructure</h2>
+          <p class="mt-4 text-[15px] leading-relaxed">SpaceHost extends our network expertise into the cloud: compute,
+            AI models and autonomous agents, all built on reliable infrastructure.</p>
+        </div>
+        <a href="#contact"
+          class="inline-flex shrink-0 items-center gap-3 border border-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-500">Talk
+          to SpaceHost <span aria-hidden="true">↘</span></a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <article class="rounded-3xl border border-white/10 bg-navy-900/80 p-8 transition hover:border-brand-500/60">
+          <p class="text-sm font-semibold text-brand-400">01</p>
+          <h3 class="mt-4 text-xl font-bold text-white">VPS Rental</h3>
+          <p class="mt-3 text-sm leading-relaxed">Scalable virtual private servers with full root access, SSD storage
+            and flexible resources for apps, websites and workloads.</p>
+          <ul class="mt-6 space-y-2 text-sm">
+            <li class="flex gap-2"><span class="text-brand-400">✓</span>Flexible CPU, RAM &amp; storage</li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span>Low latency, local network</li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span>24/7 monitoring &amp; support</li>
+          </ul>
+        </article>
+        <article class="rounded-3xl border border-brand-500/60 bg-gradient-to-b from-brand-500/20 to-navy-900/80 p-8">
+          <p class="text-sm font-semibold text-brand-400">02</p>
+          <h3 class="mt-4 text-xl font-bold text-white">LLM &amp; AI Provider</h3>
+          <p class="mt-3 text-sm leading-relaxed">Access to large language models and AI APIs for chatbots, document
+            processing, analytics and custom AI integration.</p>
+          <ul class="mt-6 space-y-2 text-sm">
+            <li class="flex gap-2"><span class="text-brand-400">✓</span>Ready-to-use AI APIs</li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span>GPU-backed inference</li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span>Custom model integration</li>
+          </ul>
+        </article>
+        <article class="rounded-3xl border border-white/10 bg-navy-900/80 p-8 transition hover:border-brand-500/60">
+          <p class="text-sm font-semibold text-brand-400">03</p>
+          <h3 class="mt-4 text-xl font-bold text-white">Agentic AI</h3>
+          <p class="mt-3 text-sm leading-relaxed">AI agents that plan and execute tasks on their own — automating
+            customer service, operations and business workflows.</p>
+          <ul class="mt-6 space-y-2 text-sm">
+            <li class="flex gap-2"><span class="text-brand-400">✓</span>Workflow automation</li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span>Integration with your systems</li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span>Design, deploy &amp; maintain</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MANAGEMENT ===== -->
+  <section id="team" class="bg-navy-900 py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl">Management</h2>
+
+      <div class="mt-14 grid items-center gap-12 lg:grid-cols-5">
+        <div class="lg:col-span-3">
+          <h3 class="text-2xl font-bold text-white">Muhammad Muhaeminan</h3>
+          <p class="font-semibold text-brand-400">Chief Executive Officer</p>
+          <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
+            <p>Born in Grobogan, Central Java, and currently residing in Samarinda, East Kalimantan, Indonesia.</p>
+            <p>He began his professional career as a telecommunications technician at Telkom from 2018 to 2020, gaining
+              valuable experience and technical expertise in network infrastructure and telecommunications services.</p>
+            <p>He further developed his career at Borneo Network Solution, strengthening his knowledge and experience in
+              internet connectivity and network solutions.</p>
+            <p>In 2024, he founded PT Space Network Mediatama, where he currently serves as Chief Executive Officer.
+              Driven by his experience and vision, he is committed to delivering high-quality, reliable, and affordable
+              internet services while continuously expanding digital connectivity.</p>
+          </div>
+        </div>
+        <div class="relative mx-auto w-full max-w-sm lg:col-span-2">
+          <div class="absolute inset-x-0 bottom-0 top-16 rounded-full bg-gradient-to-b from-brand-500 to-navy-700">
+          </div>
+          <img src="assets/ceo.png" alt="Muhammad Muhaeminan"
+            class="relative mx-auto h-[440px] w-auto object-contain" />
+        </div>
+      </div>
+
+      <div class="mt-20 grid items-center gap-12 lg:grid-cols-5">
+        <div class="relative mx-auto order-last w-full max-w-sm lg:order-first lg:col-span-2">
+          <div class="absolute inset-x-0 bottom-0 top-16 rounded-full bg-gradient-to-b from-brand-500 to-navy-700">
+          </div>
+          <img src="assets/isp-head.png" alt="Yusuf Rofi'i" class="relative mx-auto h-[440px] w-auto object-contain" />
+        </div>
+        <div class="lg:col-span-3">
+          <h3 class="text-2xl font-bold text-white">Yusuf Rofi'i</h3>
+          <p class="font-semibold text-brand-400">Internet Service Provider Head</p>
+          <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
+            <p>Born in Grobogan, Central Java, and currently residing in Samarinda, East Kalimantan, Indonesia.</p>
+            <p>He began his professional career as a telecommunications technician at Telkom from 2019 to 2022, gaining
+              valuable experience and technical expertise in telecommunications infrastructure, network installation,
+              and maintenance.</p>
+            <p>Throughout his career, he has developed a strong understanding of network infrastructure and
+              telecommunications systems, strengthening his technical skills and operational knowledge.</p>
+            <p>In 2024, he joined PT Space Network Mediatama as the Telecommunication Infrastructure Department Head.
+              With his technical experience and dedication, he is committed to ensuring reliable network infrastructure,
+              maintaining service quality, and supporting the company's continuous growth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUR TEAM ===== -->
+  <section class="mx-auto max-w-6xl px-6 py-24">
+    <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl">Our Team</h2>
+    <div class="mt-14 grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <h3 class="text-2xl font-bold text-white">Field Technical Team</h3>
+        <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
+          <p>Field Technical Team plays a vital role in ensuring stable, reliable, and high-quality internet
+            connectivity for our customers.</p>
+          <p>Specializing in Fiber to the Home (FTTH) infrastructure, our skilled technicians handle network
+            installation, maintenance, troubleshooting, and rapid resolution of connectivity issues.</p>
+          <p>Through proactive maintenance and efficient technical support, our team works to minimize service
+            disruptions and maintain optimal network performance.</p>
+          <p>With a strong commitment to professionalism and service excellence, we strive to deliver seamless
+            connectivity and a dependable internet experience.</p>
+        </div>
+      </div>
+      <img src="assets/team-field.jpg" alt="SpaceNet Field Technical Team"
+        class="skew-frame aspect-[3/2] w-full object-cover" />
+    </div>
+  </section>
+
+  <!-- ===== CTA / CONTACT ===== -->
+  <section id="contact" class="mx-auto max-w-6xl px-6 pb-24">
+    <div class="relative overflow-hidden rounded-3xl bg-brand-500 px-8 py-14 md:px-14">
+      <div class="dots-bg absolute inset-0 opacity-60"></div>
+      <div class="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-white md:text-4xl">We Build With Pride</h2>
+          <p class="mt-3 max-w-lg text-white/85">Internet, managed services, VPS or AI — tell us what you need and our
+            team will get back to you.</p>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://wa.me/62811585255"
+            class="bg-white px-7 py-3.5 font-semibold text-brand-600 transition hover:bg-slate-100"
+            target="_blank">WhatsApp Us</a>
+          <a href="mailto:spacenetworkmediatama@gmail.com"
+            class="border border-white px-7 py-3.5 font-semibold text-white transition hover:bg-white/10">Send Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t border-white/5">
+    <div
+      class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-8 text-sm md:flex-row md:items-center">
+      <img src="assets/logo-white.png" alt="SpaceNet" class="h-8 w-auto" />
+      <p>© <span id="year"></span> PT Space Network Mediatama · Samarinda - East Kalimantan</p>
+      <p class="text-slate-400">www.spacenetworkmediatama.com</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+    document.querySelectorAll('#mobileMenu a').forEach(a => a.onclick = () => document.getElementById('mobileMenu').classList.add('hidden'));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    let current = 0, timer;
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('active', k === current));
+      dots.forEach((d, k) => {
+        d.classList.toggle('w-8', k === current);
+        d.classList.toggle('bg-brand-500', k === current);
+        d.classList.toggle('w-1.5', k !== current);
+        d.classList.toggle('bg-white', k !== current);
+      });
+      clearInterval(timer);
+      timer = setInterval(() => show(current + 1), 6000);
+    }
+    document.querySelectorAll('.next-slide').forEach(b => b.onclick = () => show(current + 1));
+    dots.forEach((d, k) => d.onclick = () => show(k));
+    show(0);
+  </script>
+</body>
+
+</html>
