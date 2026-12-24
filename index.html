@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpaceNet — PT Space Network Mediatama</title>
+  <title>SpaceNet | PT Space Network Mediatama</title>
   <meta name="description"
-    content="PT Space Network Mediatama — We Build With Pride. Established in 2024, Samarinda - East Kalimantan." />
+    content="PT Space Network Mediatama: We Build With Pride. Established in 2024, Samarinda - East Kalimantan." />
   <link rel="icon" href="assets/logo-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,21 +32,96 @@
       background-size: 14px 14px;
     }
 
-    .slide {
-      transition: opacity .6s ease, transform .6s ease;
-    }
+    /* hero orbit + rocket */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin-rev { to { transform: rotate(-360deg); } }
+    @keyframes flame { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(.65); opacity: .75; } }
+    @keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+    @keyframes float { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 8px)); } }
+    .orbit-spin { transform-origin: 200px 200px; animation: spin 40s linear infinite; }
+    .orbit-spin-slow { transform-origin: 200px 200px; animation: spin-rev 70s linear infinite; }
+    .rocket-orbit { position: absolute; inset: 0; animation: spin 24s linear infinite; }
+    .rocket { position: absolute; left: 50%; top: 0; width: 46px; transform: translate(-50%, -50%) rotate(90deg); }
+    .rocket-flame { transform-origin: 50% 0; animation: flame .32s ease-in-out infinite; }
+    .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: twinkle 3s ease-in-out infinite; }
+    .planet { position: absolute; left: 50%; top: 50%; width: 38%; aspect-ratio: 1; border-radius: 50%;
+      display: grid; place-items: center; animation: float 6s ease-in-out infinite;
+      background: radial-gradient(circle at 70% 74%, rgba(20, 27, 51, .28) 0 11%, transparent 12%),
+        radial-gradient(circle at 28% 62%, rgba(255, 255, 255, .10) 0 9%, transparent 10%),
+        radial-gradient(circle at 32% 28%, #8fd3ff 0%, #3fb2f5 22%, #1683c7 55%, #1b2442 100%);
+      box-shadow: 0 0 0 10px rgba(63, 178, 245, .08), 0 0 60px rgba(30, 155, 230, .55),
+        inset -18px -22px 40px rgba(20, 27, 51, .65), inset 8px 10px 24px rgba(255, 255, 255, .25); }
+    .planet img { width: 42%; filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(20, 27, 51, .5)); }
 
-    .slide:not(.active) {
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      position: absolute;
-      inset: 0;
+    /* ===== motion ===== */
+    @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes shine { to { transform: translateX(260%) skewX(-20deg); } }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+      transition-delay: var(--d, 0ms); will-change: opacity, transform; }
+    .reveal.from-left { transform: translateX(-40px); }
+    .reveal.from-right { transform: translateX(40px); }
+    .reveal.zoom { transform: scale(.92); }
+    .reveal.in { opacity: 1; transform: none; }
+    .hero-in > * { animation: fade-up .9s cubic-bezier(.2, .7, .2, 1) both; }
+    .hero-in > *:nth-child(2) { animation-delay: .12s; }
+    .hero-in > *:nth-child(3) { animation-delay: .24s; }
+    .hero-in > *:nth-child(4) { animation-delay: .36s; }
+    .hero-in > *:nth-child(5) { animation-delay: .48s; }
+    .hero-in > *:nth-child(6) { animation-delay: .6s; }
+    .hero-orbit { animation: fade-up 1.2s .3s cubic-bezier(.2, .7, .2, 1) both; }
+    .lift { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+    .lift:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -12px rgba(30, 155, 230, .45); }
+    .lift:hover img { animation: bob 1.2s ease-in-out infinite; }
+    .img-hover { transition: transform .6s ease, filter .6s ease; }
+    .img-hover:hover { transform: scale(1.03); filter: brightness(1.08); }
+    .btn-shine { position: relative; overflow: hidden; }
+    .btn-shine::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-20deg); }
+    .btn-shine:hover::after { animation: shine .8s ease; }
+    .portrait .dot { animation: bob 4s ease-in-out infinite; }
+    .portrait .hoop { animation: bob 5s 1s ease-in-out infinite; }
+    .portrait .tri { animation: bob 4.5s .5s ease-in-out infinite; }
+    .portrait .clip img { transition: transform .6s ease; transform-origin: 50% 100%; }
+    .portrait:hover .clip img { transform: translateX(-50%) scale(1.04); }
+    #progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%;
+      transform: scaleX(0); background: linear-gradient(90deg, #1e9be6, #3fb2f5); }
+    header.scrolled { box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .5); background-color: rgba(20, 27, 51, .96); }
+    header { transition: box-shadow .3s ease, background-color .3s ease; }
+    #toTop { opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+    #toTop.show { opacity: 1; transform: none; pointer-events: auto; }
+    #toTop:hover svg { animation: bob 1s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal.in { opacity: 1; transform: none; transition: none; }
+      .hero-in > *, .hero-orbit, .portrait .dot, .portrait .hoop, .portrait .tri, .lift:hover img { animation: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-spin, .orbit-spin-slow, .rocket-orbit, .rocket-flame, .star, .planet { animation: none; }
+    }
     }
 
     .skew-frame {
       clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
     }
+
+
+    /* management portraits (circle, head rises above it) */
+    .portrait { position: relative; width: 100%; max-width: 24rem; margin: 0 auto; aspect-ratio: 1 / 1.12; }
+    .portrait .ring { position: absolute; left: 4%; right: 4%; bottom: 0; aspect-ratio: 1; border-radius: 50%;
+      border: 1.5px solid rgba(63, 178, 245, .55); }
+    .portrait .circle { position: absolute; left: 9%; right: 9%; bottom: 4.5%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 78% 72%, rgba(43, 55, 96, .9) 0 22%, transparent 23%),
+        radial-gradient(circle at 18% 30%, rgba(63, 178, 245, .9) 0 20%, transparent 21%),
+        linear-gradient(160deg, #3fb2f5, #1683c7 55%, #2b3760); }
+    .portrait .clip { position: absolute; left: 9%; right: 9%; bottom: 4.5%; top: 0; overflow: hidden;
+      border-radius: 0 0 9999px 9999px; }
+    .portrait .clip img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      height: 100%; width: auto; max-width: none; }
+    .portrait .dot { position: absolute; left: 0; top: 58%; width: 16%; aspect-ratio: 1; border-radius: 50%;
+      background: #3fb2f5; box-shadow: 0 10px 30px rgba(30, 155, 230, .45); }
+    .portrait .hoop { position: absolute; right: 1%; bottom: 20%; width: 15%; aspect-ratio: 1; border-radius: 50%;
+      border: 5px solid #8fd3ff; }
+    .portrait .tri { position: absolute; left: 12%; bottom: 14%; width: 11%; }
 
     .lang-btn.active {
       background: #1e9be6;
@@ -55,20 +130,22 @@
   </style>
 </head>
 
-<body class="bg-navy-950 font-sans text-slate-300 antialiased">
+<body class="overflow-x-clip bg-navy-950 font-sans text-slate-300 antialiased">
 
   <!-- ===== NAVBAR ===== -->
   <header id="top" class="sticky top-0 z-50 border-b border-white/5 bg-navy-950/85 backdrop-blur">
+    <div id="progress"></div>
     <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
       <a href="#top" class="shrink-0">
-        <img src="assets/logo-white.png" alt="SpaceNet — PT Space Network Mediatama" class="h-10 w-auto" />
+        <img src="assets/logo-white.png" alt="SpaceNet | PT Space Network Mediatama" class="h-10 w-auto" />
       </a>
 
       <ul class="hidden items-center gap-1 text-[15px] lg:flex">
         <li><a href="#top" data-i18n="nav.home"
             class="border-b-2 border-brand-500 bg-brand-500/15 px-4 py-2 font-semibold text-white">Home</a></li>
         <li><a href="#about" data-i18n="nav.about" class="px-4 py-2 text-slate-200 hover:text-white">About</a></li>
-        <li><a href="#services" data-i18n="nav.services" class="px-4 py-2 text-slate-200 hover:text-white">Services</a></li>
+        <li><a href="#services" data-i18n="nav.services" class="px-4 py-2 text-slate-200 hover:text-white">Services</a>
+        </li>
         <li><a href="#team" data-i18n="nav.team" class="px-4 py-2 text-slate-200 hover:text-white">Team</a></li>
       </ul>
 
@@ -86,7 +163,7 @@
           </span>
         </div>
         <a href="#contact" data-i18n="nav.talk"
-          class="bg-brand-500 px-6 py-2.5 font-semibold text-white transition hover:bg-brand-600">Let's Talk</a>
+          class="btn-shine bg-brand-500 px-6 py-2.5 font-semibold text-white transition hover:bg-brand-600">Let's Talk</a>
       </div>
 
       <div class="flex items-center gap-3">
@@ -110,76 +187,84 @@
       <a href="#about" data-i18n="nav.about" class="block py-2 text-slate-200">About</a>
       <a href="#services" data-i18n="nav.services" class="block py-2 text-slate-200">Services</a>
       <a href="#team" data-i18n="nav.team" class="block py-2 text-slate-200">Team</a>
-      <a href="#contact" data-i18n="nav.talk" class="mt-2 inline-block bg-brand-500 px-5 py-2 font-semibold text-white">Let's Talk</a>
+      <a href="#contact" data-i18n="nav.talk"
+        class="mt-2 inline-block bg-brand-500 px-5 py-2 font-semibold text-white">Let's Talk</a>
     </div>
   </header>
 
-  <!-- ===== HERO (slider) ===== -->
+  <!-- ===== HERO (rocket orbit) ===== -->
   <section class="relative overflow-hidden bg-gradient-to-b from-navy-900 to-navy-800">
     <div class="dots-bg absolute inset-0"></div>
-    <div class="relative mx-auto max-w-6xl px-6 py-20 lg:py-24">
-      <div id="slider" class="relative min-h-[600px] lg:min-h-[420px]">
-
-        <!-- slide 1 : cover -->
-        <div class="slide active grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <p class="mb-4 tracking-[0.3em] text-brand-400" data-i18n="hero1.tag">COMPANY PROFILE</p>
-            <h1 class="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-[54px]">PT Space Network
-              Mediatama</h1>
-            <p class="mt-3 text-2xl font-semibold text-brand-400" data-i18n="slogan">We Build With Pride</p>
-            <p class="mt-5 max-w-md text-sm leading-relaxed text-slate-300" data-i18n="hero1.est">Established in 2024<br />Samarinda - East Kalimantan</p>
-            <div class="mt-10 flex items-center gap-8">
-              <a href="#about"
-                class="inline-flex items-center gap-3 bg-brand-500 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-600"><span data-i18n="btn.details">See details</span> <span aria-hidden="true">↘</span></a>
-              <button class="next-slide inline-flex items-center gap-2 text-slate-200 hover:text-white"><span data-i18n="btn.next">Next Slide</span> <span
-                  aria-hidden="true">›</span></button>
-            </div>
-          </div>
-          <img src="assets/hero-field-team.jpg" alt="SpaceNet field technicians on site"
-            class="aspect-[4/3] w-full rounded-3xl object-cover" />
+    <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+      <div class="hero-in">
+        <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.25em] text-brand-400"
+          data-i18n="hero1.tag">COMPANY PROFILE</p>
+        <h1 class="mt-6 text-4xl font-bold leading-tight text-white md:text-5xl lg:text-[54px]">PT Space Network
+          Mediatama</h1>
+        <p class="mt-3 text-2xl font-semibold text-brand-400" data-i18n="slogan">We Build With Pride</p>
+        <p class="mt-5 max-w-lg leading-relaxed text-slate-300" data-i18n="hero.desc">Internet service provider,
+          managed network services and cloud &amp; AI solutions through SpaceHost, serving homes, businesses and
+          institutions from Samarinda, East Kalimantan.</p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#about"
+            class="btn-shine inline-flex items-center gap-3 bg-brand-500 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-600"><span
+              data-i18n="btn.details">See details</span> <span aria-hidden="true">↘</span></a>
+          <a href="#contact"
+            class="inline-flex items-center gap-3 border border-white/15 px-7 py-3.5 font-semibold text-white transition hover:border-brand-400 hover:text-brand-400"
+            data-i18n="nav.talk">Let's Talk</a>
         </div>
-
-        <!-- slide 2 : MSP -->
-        <div class="slide grid items-center gap-12 lg:grid-cols-2">
+        <dl class="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-6 text-sm">
           <div>
-            <p class="mb-4 tracking-[0.3em] text-brand-400">MANAGE SERVICE PROVIDER</p>
-            <h2 class="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-[54px]" data-i18n="hero2.title">Secure, Scalable &amp; Dependable Technology</h2>
-            <p class="mt-6 max-w-md text-sm leading-relaxed text-slate-300" data-i18n="hero2.desc">Our Managed Service Provider (MSP) services
-              deliver comprehensive IT infrastructure and network management solutions to support reliable and efficient
-              business operations.</p>
-            <div class="mt-10 flex items-center gap-8">
-              <a href="#services"
-                class="inline-flex items-center gap-3 bg-brand-500 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-600"><span data-i18n="btn.details">See details</span> <span aria-hidden="true">↘</span></a>
-              <button class="next-slide inline-flex items-center gap-2 text-slate-200 hover:text-white"><span data-i18n="btn.next">Next Slide</span> <span
-                  aria-hidden="true">›</span></button>
-            </div>
+            <dt class="text-slate-400" data-i18n="hero.s1">Established</dt>
+            <dd class="mt-1 text-base font-bold text-white sm:text-lg">2024</dd>
           </div>
-          <img src="assets/msp-team.jpg" alt="SpaceNet MSP team" class="aspect-[4/3] w-full rounded-3xl object-cover" />
-        </div>
-
-        <!-- slide 3 : SpaceHost -->
-        <div class="slide grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <p class="mb-4 tracking-[0.3em] text-brand-400">SPACEHOST</p>
-            <h2 class="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-[54px]" data-i18n="hero3.title">Cloud, VPS &amp; AI for the Future</h2>
-            <p class="mt-6 max-w-md text-sm leading-relaxed text-slate-300" data-i18n="hero3.desc">VPS rental, LLM &amp; AI provider and
-              agentic AI solutions to power the next generation of your business.</p>
-            <div class="mt-10 flex items-center gap-8">
-              <a href="#spacehost"
-                class="inline-flex items-center gap-3 bg-brand-500 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-600"><span data-i18n="btn.details">See details</span> <span aria-hidden="true">↘</span></a>
-              <button class="next-slide inline-flex items-center gap-2 text-slate-200 hover:text-white"><span data-i18n="btn.next">Next Slide</span> <span
-                  aria-hidden="true">›</span></button>
-            </div>
+            <dt class="text-slate-400" data-i18n="hero.s2">Services</dt>
+            <dd class="mt-1 text-base font-bold text-white sm:text-lg">ISP · MSP · AI</dd>
           </div>
-          <img src="assets/fiber-blue.jpg" alt="Network infrastructure"
-            class="aspect-[4/3] w-full rounded-3xl object-cover" />
-        </div>
+          <div>
+            <dt class="text-slate-400" data-i18n="hero.s3">Based in</dt>
+            <dd class="mt-1 text-base font-bold text-white sm:text-lg">Samarinda</dd>
+          </div>
+        </dl>
       </div>
 
-      <div id="dots" class="mt-8 flex justify-end gap-1.5">
-        <button class="dot h-1.5 w-8 rounded-full bg-brand-500 transition-all" aria-label="Slide 1"></button>
-        <button class="dot h-1.5 w-1.5 rounded-full bg-white transition-all" aria-label="Slide 2"></button>
-        <button class="dot h-1.5 w-1.5 rounded-full bg-white transition-all" aria-label="Slide 3"></button>
+      <div class="hero-orbit relative mx-auto aspect-square w-full max-w-md" aria-hidden="true">
+        <span class="star" style="left:6%;top:14%"></span>
+        <span class="star" style="left:88%;top:8%;animation-delay:1s"></span>
+        <span class="star" style="left:95%;top:70%;animation-delay:2s"></span>
+        <span class="star" style="left:3%;top:82%;animation-delay:.5s"></span>
+        <span class="star" style="left:50%;top:97%;animation-delay:1.5s"></span>
+        <div class="absolute inset-0 rounded-full border border-white/10"></div>
+        <div class="absolute inset-[12%] rounded-full border border-white/10"></div>
+        <div class="absolute inset-[26%] rounded-full border border-white/10 opacity-70"></div>
+        <div class="absolute inset-[30%] rounded-full bg-brand-500/20 blur-3xl"></div>
+        <svg viewBox="0 0 400 400" class="absolute inset-0 h-full w-full">
+          <g class="orbit-spin">
+            <ellipse cx="200" cy="200" rx="190" ry="74" fill="none" stroke="#3fb2f5" stroke-width="1.5"
+              transform="rotate(-28 200 200)" opacity=".7" />
+            <circle cx="352" cy="110" r="7" fill="#3fb2f5" />
+          </g>
+          <g class="orbit-spin-slow">
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#1e9be6" stroke-width="1" stroke-dasharray="3 9"
+              opacity=".6" />
+            <circle cx="200" cy="50" r="5" fill="#1e9be6" />
+          </g>
+        </svg>
+        <div class="rocket-orbit">
+          <svg class="rocket" viewBox="0 0 40 72">
+            <path class="rocket-flame" d="M14 52 20 70 26 52Z" fill="#fbbf24" />
+            <path class="rocket-flame" d="M16.5 52 20 63 23.5 52Z" fill="#fff7ed" />
+            <path d="M20 2C10 12 8 26 10 46h20c2-20 0-34-10-44Z" fill="#e8f4ff" />
+            <path d="M20 2c-4 4-6.5 9-7.8 14h15.6C26.5 11 24 6 20 2Z" fill="#1e9be6" />
+            <circle cx="20" cy="26" r="5" fill="#1b2442" stroke="#3fb2f5" stroke-width="2" />
+            <path d="M10 34 2 46v6l8-4ZM30 34l8 12v6l-8-4Z" fill="#1683c7" />
+            <rect x="13" y="46" width="14" height="6" rx="2" fill="#2b3760" />
+          </svg>
+        </div>
+        <div class="planet">
+          <img src="assets/logo-mark.png" alt="" />
+        </div>
       </div>
     </div>
   </section>
@@ -190,7 +275,8 @@
     <div class="absolute inset-0 bg-brand-600/70"></div>
     <div class="relative mx-auto flex max-w-6xl flex-col items-center px-6 py-16 text-center">
       <img src="assets/logo-white.png" alt="SpaceNet" class="h-12 w-auto" />
-      <p class="mt-6 text-3xl font-bold tracking-wide text-white md:text-4xl" data-i18n="banner.title">Company Profile 2026</p>
+      <p class="mt-6 text-3xl font-bold tracking-wide text-white md:text-4xl" data-i18n="banner.title">Company Profile
+        2026</p>
       <p class="mt-3 text-white/85">www.spacenetworkmediatama.com</p>
     </div>
   </section>
@@ -200,20 +286,25 @@
     <div class="grid items-center gap-14 lg:grid-cols-5">
       <div class="lg:col-span-3">
         <p class="mb-3 text-sm tracking-wide text-brand-400" data-i18n="hero1.tag">COMPANY PROFILE</p>
-        <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="about.title">About The Company</h2>
+        <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="about.title">
+          About The Company</h2>
         <div class="mt-8 space-y-4 text-[15px] leading-relaxed">
-          <p data-i18n="about.p1">Established in 2024, <strong class="text-white">PT Space Network Mediatama</strong> was founded with a
+          <p data-i18n="about.p1">Established in 2024, <strong class="text-white">PT Space Network Mediatama</strong>
+            was founded with a
             vision to drive innovation, build meaningful connections, and create endless opportunities through
             technology and digital connectivity.</p>
-          <p data-i18n="about.p2">Our journey began in 2024 under the leadership of our founder and CEO, <strong class="text-white">Muhammad
+          <p data-i18n="about.p2">Our journey began in 2024 under the leadership of our founder and CEO, <strong
+              class="text-white">Muhammad
               Muhaeminan</strong>. Built upon the values of integrity, innovation, and continuous growth, PT Space
             Network Mediatama is committed to delivering reliable network solutions and contributing to the advancement
             of digital technology.</p>
-          <p data-i18n="about.p3">The name Space Network Mediatama reflects our philosophy of limitless possibilities and continuous
+          <p data-i18n="about.p3">The name Space Network Mediatama reflects our philosophy of limitless possibilities
+            and continuous
             progress. Inspired by a rocket launching into outer space, it symbolizes our determination to keep moving
             forward, reaching greater heights, overcoming challenges, and exploring new opportunities beyond boundaries.
           </p>
-          <p data-i18n="about.p4">Just as a rocket rises higher toward the vast universe, we believe that growth has no limits. With a strong
+          <p data-i18n="about.p4">Just as a rocket rises higher toward the vast universe, we believe that growth has no
+            limits. With a strong
             commitment to excellence, innovation, and customer satisfaction, PT Space Network Mediatama aspires to
             become a trusted company that connects people, empowers communities, and builds a better digital future.</p>
         </div>
@@ -228,19 +319,25 @@
     <div class="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2">
       <img src="assets/office.jpg" alt="SpaceNet office" class="aspect-[4/3] w-full rounded-3xl object-cover" />
       <div>
-        <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="vm.title">Vision &amp; Mission</h2>
+        <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="vm.title">
+          Vision &amp; Mission</h2>
         <h3 class="mt-8 text-xl font-bold text-white" data-i18n="vm.vision">Our Vision</h3>
-        <p class="mt-3 text-[15px] leading-relaxed" data-i18n="vm.vision.p">We are committed to delivering exceptional quality at affordable
+        <p class="mt-3 text-[15px] leading-relaxed" data-i18n="vm.vision.p">We are committed to delivering exceptional
+          quality at affordable
           prices, ensuring reliable solutions without compromising excellence.</p>
         <h3 class="mt-8 text-xl font-bold text-white" data-i18n="vm.mission">Our Mision</h3>
         <ul class="mt-4 space-y-3 text-[15px]">
-          <li class="flex gap-3"><span class="text-brand-400">✦</span><span data-i18n="vm.m1">Delivering high-quality internet services at
-            affordable prices.</span></li>
-          <li class="flex gap-3"><span class="text-brand-400">✦</span><span data-i18n="vm.m2">Providing fast, stable, and reliable connectivity.</span></li>
-          <li class="flex gap-3"><span class="text-brand-400">✦</span><span data-i18n="vm.m3">Prioritizing customer satisfaction through
-            excellent service.</span></li>
-          <li class="flex gap-3"><span class="text-brand-400">✦</span><span data-i18n="vm.m4">Continuously innovating to connect a better
-            digital future.</span></li>
+          <li class="flex gap-3"><span class="text-brand-400">✦</span><span data-i18n="vm.m1">Delivering high-quality
+              internet services at
+              affordable prices.</span></li>
+          <li class="flex gap-3"><span class="text-brand-400">✦</span><span data-i18n="vm.m2">Providing fast, stable,
+              and reliable connectivity.</span></li>
+          <li class="flex gap-3"><span class="text-brand-400">✦</span><span data-i18n="vm.m3">Prioritizing customer
+              satisfaction through
+              excellent service.</span></li>
+          <li class="flex gap-3"><span class="text-brand-400">✦</span><span data-i18n="vm.m4">Continuously innovating to
+              connect a better
+              digital future.</span></li>
         </ul>
       </div>
     </div>
@@ -248,37 +345,42 @@
 
   <!-- ===== KEY FACTORS ===== -->
   <section class="mx-auto max-w-6xl px-6 py-24">
-    <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="kf.title">Key Factors</h2>
+    <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="kf.title">Key
+      Factors</h2>
     <div class="mt-12 grid gap-5 md:grid-cols-2">
-      <div class="flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
+      <div class="lift flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
         <img src="assets/icon-quality.png" alt="" class="h-16 w-16 shrink-0 object-contain" />
         <div>
           <p class="text-lg font-semibold text-white" data-i18n="kf.quality">Quality</p>
-          <p class="mt-1 text-sm leading-relaxed" data-i18n="kf.quality.p">We are committed to delivering high-quality internet services through
+          <p class="mt-1 text-sm leading-relaxed" data-i18n="kf.quality.p">We are committed to delivering high-quality
+            internet services through
             stable connections, reliable performance, and continuous improvements to ensure customer satisfaction.</p>
         </div>
       </div>
-      <div class="flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
+      <div class="lift flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
         <img src="assets/icon-relations.png" alt="" class="h-16 w-16 shrink-0 object-contain" />
         <div>
           <p class="text-lg font-semibold text-white" data-i18n="kf.relations">Relations</p>
-          <p class="mt-1 text-sm leading-relaxed" data-i18n="kf.relations.p">We believe that trust and communication are the foundation of strong
+          <p class="mt-1 text-sm leading-relaxed" data-i18n="kf.relations.p">We believe that trust and communication are
+            the foundation of strong
             relationships. We strive to build lasting connections with our customers, partners, and communities.</p>
         </div>
       </div>
-      <div class="flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
+      <div class="lift flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
         <img src="assets/icon-alignment.png" alt="" class="h-16 w-16 shrink-0 object-contain" />
         <div>
           <p class="text-lg font-semibold text-white" data-i18n="kf.alignment">Alignment</p>
-          <p class="mt-1 text-sm leading-relaxed" data-i18n="kf.alignment.p">We believe that quality and affordability should go hand in hand. By
+          <p class="mt-1 text-sm leading-relaxed" data-i18n="kf.alignment.p">We believe that quality and affordability
+            should go hand in hand. By
             aligning innovation, performance, and customer needs, we strive to deliver the best internet experience.</p>
         </div>
       </div>
-      <div class="flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
+      <div class="lift flex items-center gap-5 rounded-2xl bg-gradient-to-r from-brand-600/30 to-navy-800 p-6">
         <img src="assets/icon-affordability.png" alt="" class="h-16 w-16 shrink-0 object-contain" />
         <div>
           <p class="text-lg font-semibold text-white" data-i18n="kf.afford">Affordability</p>
-          <p class="mt-1 text-sm leading-relaxed" data-i18n="kf.afford.p">We are dedicated to providing high-quality internet services at
+          <p class="mt-1 text-sm leading-relaxed" data-i18n="kf.afford.p">We are dedicated to providing high-quality
+            internet services at
             competitive and affordable prices.</p>
         </div>
       </div>
@@ -289,7 +391,8 @@
   <section id="services" class="bg-navy-900 py-24">
     <div class="mx-auto max-w-6xl px-6">
       <p class="mb-3 text-sm tracking-wide text-brand-400" data-i18n="svc.tag">OUR SERVICES</p>
-      <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="svc.title">Spacenet Internet Service
+      <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="svc.title">
+        Spacenet Internet Service
         Provider</h2>
 
       <!-- MSP -->
@@ -297,40 +400,48 @@
         <div>
           <h3 class="text-2xl font-bold text-white">Manage Service Provider</h3>
           <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
-            <p data-i18n="msp.p1">Our Managed Service Provider (MSP) services deliver comprehensive IT infrastructure and network
+            <p data-i18n="msp.p1">Our Managed Service Provider (MSP) services deliver comprehensive IT infrastructure
+              and network
               management solutions to support reliable and efficient business operations.</p>
-            <p data-i18n="msp.p2">Through proactive monitoring, preventive maintenance, and professional technical support, we ensure
+            <p data-i18n="msp.p2">Through proactive monitoring, preventive maintenance, and professional technical
+              support, we ensure
               network stability, optimal performance, and efficient resolution of technical issues.</p>
-            <p data-i18n="msp.p3">Our experienced team provides integrated solutions, including network management, infrastructure
+            <p data-i18n="msp.p3">Our experienced team provides integrated solutions, including network management,
+              infrastructure
               maintenance, and continuous service optimization to minimize operational disruptions.</p>
-            <p data-i18n="msp.p4">With a commitment to reliability, efficiency, and service excellence, PT Space Network Mediatama empowers
+            <p data-i18n="msp.p4">With a commitment to reliability, efficiency, and service excellence, PT Space Network
+              Mediatama empowers
               businesses with secure, scalable, and dependable technology solutions.</p>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <img src="assets/msp-pole.jpg" alt="Technician working on a pole"
-            class="skew-frame aspect-[4/3] w-full object-cover" />
+            class="img-hover skew-frame aspect-[4/3] w-full object-cover" />
           <img src="assets/msp-cable.jpg" alt="Fiber cable installation"
-            class="skew-frame aspect-[4/3] w-full object-cover" />
+            class="img-hover skew-frame aspect-[4/3] w-full object-cover" />
           <img src="assets/msp-team.jpg" alt="SpaceNet MSP team"
-            class="skew-frame col-span-2 aspect-[16/7] w-full object-cover" />
+            class="img-hover skew-frame col-span-2 aspect-[16/7] w-full object-cover" />
         </div>
       </div>
 
       <!-- NOC -->
       <div class="mt-20 grid items-center gap-12 lg:grid-cols-2">
         <img src="assets/noc.jpg" alt="Network Operations Center team"
-          class="skew-frame order-last aspect-[16/10] w-full object-cover lg:order-first" />
+          class="img-hover skew-frame order-last aspect-[16/10] w-full object-cover lg:order-first" />
         <div>
           <h3 class="text-2xl font-bold text-white">Network Operations Center</h3>
           <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
-            <p data-i18n="noc.p1">Our Network Operations Center (NOC) Team plays a critical role in monitoring, managing, and maintaining
+            <p data-i18n="noc.p1">Our Network Operations Center (NOC) Team plays a critical role in monitoring,
+              managing, and maintaining
               the stability and performance of our network infrastructure.</p>
-            <p data-i18n="noc.p2">Through continuous network monitoring and real-time analysis, our dedicated team proactively identifies
+            <p data-i18n="noc.p2">Through continuous network monitoring and real-time analysis, our dedicated team
+              proactively identifies
               potential issues, responds to network disruptions, and ensures efficient problem resolution.</p>
-            <p data-i18n="noc.p3">Working closely with our field technical team, the NOC ensures seamless coordination, minimizes downtime,
+            <p data-i18n="noc.p3">Working closely with our field technical team, the NOC ensures seamless coordination,
+              minimizes downtime,
               and maintains optimal network performance.</p>
-            <p data-i18n="noc.p4">With a strong commitment to reliability and operational excellence, we strive to deliver uninterrupted
+            <p data-i18n="noc.p4">With a strong commitment to reliability and operational excellence, we strive to
+              deliver uninterrupted
               connectivity and a consistently high-quality internet experience for our customers.</p>
           </div>
         </div>
@@ -345,47 +456,62 @@
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div class="max-w-2xl">
           <p class="mb-3 text-sm tracking-wide text-brand-400" data-i18n="sh.tag">OUR SUBSIDIARY</p>
-          <h2 class="text-3xl font-bold text-white md:text-4xl" data-i18n="sh.title">Space<span class="text-brand-500">Host</span> — cloud
+          <h2 class="text-3xl font-bold text-white md:text-4xl" data-i18n="sh.title">Space<span
+              class="text-brand-500">Host</span>: cloud
             &amp; AI infrastructure</h2>
-          <p class="mt-4 text-[15px] leading-relaxed" data-i18n="sh.desc">SpaceHost extends our network expertise into the cloud: compute,
+          <p class="mt-4 text-[15px] leading-relaxed" data-i18n="sh.desc">SpaceHost extends our network expertise into
+            the cloud: compute,
             AI models and autonomous agents, all built on reliable infrastructure.</p>
         </div>
         <a href="https://spacehost.co.id"
-          class="inline-flex shrink-0 items-center gap-3 border border-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-500"><span data-i18n="sh.go">Go to SpaceHost</span> <span aria-hidden="true">↘</span></a>
+          class="inline-flex shrink-0 items-center gap-3 border border-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-500"><span
+            data-i18n="sh.go">Go to SpaceHost</span> <span aria-hidden="true">↘</span></a>
       </div>
 
       <div class="mt-12 grid gap-6 md:grid-cols-3">
-        <article class="rounded-3xl border border-white/10 bg-navy-900/80 p-8 transition hover:border-brand-500/60">
+        <article class="lift rounded-3xl border border-white/10 bg-navy-900/80 p-8 transition hover:border-brand-500/60">
           <p class="text-sm font-semibold text-brand-400">01</p>
           <h3 class="mt-4 text-xl font-bold text-white" data-i18n="vps.title">VPS Rental</h3>
-          <p class="mt-3 text-sm leading-relaxed" data-i18n="vps.desc">Scalable virtual private servers with full root access, SSD storage
+          <p class="mt-3 text-sm leading-relaxed" data-i18n="vps.desc">Scalable virtual private servers with full root
+            access, SSD storage
             and flexible resources for apps, websites and workloads.</p>
           <ul class="mt-6 space-y-2 text-sm">
-            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="vps.f1">Flexible CPU, RAM &amp; storage</span></li>
-            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="vps.f2">Low latency, local network</span></li>
-            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="vps.f3">24/7 monitoring &amp; support</span></li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="vps.f1">Flexible CPU, RAM &amp;
+                storage</span></li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="vps.f2">Low latency, local
+                network</span></li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="vps.f3">24/7 monitoring &amp;
+                support</span></li>
           </ul>
         </article>
-        <article class="rounded-3xl border border-brand-500/60 bg-gradient-to-b from-brand-500/20 to-navy-900/80 p-8">
+        <article class="lift rounded-3xl border border-brand-500/60 bg-gradient-to-b from-brand-500/20 to-navy-900/80 p-8">
           <p class="text-sm font-semibold text-brand-400">02</p>
           <h3 class="mt-4 text-xl font-bold text-white" data-i18n="llm.title">LLM &amp; AI Provider</h3>
-          <p class="mt-3 text-sm leading-relaxed" data-i18n="llm.desc">Access to large language models and AI APIs for chatbots, document
+          <p class="mt-3 text-sm leading-relaxed" data-i18n="llm.desc">Access to large language models and AI APIs for
+            chatbots, document
             processing, analytics and custom AI integration.</p>
           <ul class="mt-6 space-y-2 text-sm">
-            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="llm.f1">Ready-to-use AI APIs</span></li>
-            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="llm.f2">GPU-backed inference</span></li>
-            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="llm.f3">Custom model integration</span></li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="llm.f1">Ready-to-use AI
+                APIs</span></li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="llm.f2">GPU-backed
+                inference</span></li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="llm.f3">Custom model
+                integration</span></li>
           </ul>
         </article>
-        <article class="rounded-3xl border border-white/10 bg-navy-900/80 p-8 transition hover:border-brand-500/60">
+        <article class="lift rounded-3xl border border-white/10 bg-navy-900/80 p-8 transition hover:border-brand-500/60">
           <p class="text-sm font-semibold text-brand-400">03</p>
           <h3 class="mt-4 text-xl font-bold text-white">Agentic AI</h3>
-          <p class="mt-3 text-sm leading-relaxed" data-i18n="agent.desc">AI agents that plan and execute tasks on their own — automating
+          <p class="mt-3 text-sm leading-relaxed" data-i18n="agent.desc">AI agents that plan and execute tasks on their
+            own, automating
             customer service, operations and business workflows.</p>
           <ul class="mt-6 space-y-2 text-sm">
-            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="agent.f1">Workflow automation</span></li>
-            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="agent.f2">Integration with your systems</span></li>
-            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="agent.f3">Design, deploy &amp; maintain</span></li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="agent.f1">Workflow
+                automation</span></li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="agent.f2">Integration with your
+                systems</span></li>
+            <li class="flex gap-2"><span class="text-brand-400">✓</span><span data-i18n="agent.f3">Design, deploy &amp;
+                maintain</span></li>
           </ul>
         </article>
       </div>
@@ -395,51 +521,79 @@
   <!-- ===== MANAGEMENT ===== -->
   <section id="team" class="bg-navy-900 py-24">
     <div class="mx-auto max-w-6xl px-6">
-      <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="mgmt.title">Management</h2>
+      <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="mgmt.title">
+        Management</h2>
 
       <div class="mt-14 grid items-center gap-12 lg:grid-cols-5">
         <div class="lg:col-span-3">
           <h3 class="text-2xl font-bold text-white">Muhammad Muhaeminan</h3>
           <p class="font-semibold text-brand-400">Chief Executive Officer</p>
           <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
-            <p data-i18n="ceo.p1">Born in Grobogan, Central Java, and currently residing in Samarinda, East Kalimantan, Indonesia.</p>
-            <p data-i18n="ceo.p2">He began his professional career as a telecommunications technician at Telkom from 2018 to 2020, gaining
+            <p data-i18n="ceo.p1">Born in Grobogan, Central Java, and currently residing in Samarinda, East Kalimantan,
+              Indonesia.</p>
+            <p data-i18n="ceo.p2">He began his professional career as a telecommunications technician at Telkom from
+              2018 to 2020, gaining
               valuable experience and technical expertise in network infrastructure and telecommunications services.</p>
-            <p data-i18n="ceo.p3">He further developed his career at Borneo Network Solution, strengthening his knowledge and experience in
+            <p data-i18n="ceo.p3">He further developed his career at Borneo Network Solution, strengthening his
+              knowledge and experience in
               internet connectivity and network solutions.</p>
-            <p data-i18n="ceo.p4">In 2024, he founded PT Space Network Mediatama, where he currently serves as Chief Executive Officer.
+            <p data-i18n="ceo.p4">In 2024, he founded PT Space Network Mediatama, where he currently serves as Chief
+              Executive Officer.
               Driven by his experience and vision, he is committed to delivering high-quality, reliable, and affordable
               internet services while continuously expanding digital connectivity.</p>
           </div>
         </div>
-        <div class="relative mx-auto w-full max-w-sm lg:col-span-2">
-          <div class="absolute inset-x-0 bottom-0 top-16 rounded-full bg-gradient-to-b from-brand-500 to-navy-700">
-          </div>
-          <img src="assets/ceo.png" alt="Muhammad Muhaeminan"
-            class="relative mx-auto h-[440px] w-auto object-contain" />
+        <div class="portrait lg:col-span-2 order-first lg:order-none">
+          <div class="ring"></div>
+          <div class="circle"></div>
+          <div class="clip"><img src="assets/ceo.png" alt="Muhammad Muhaeminan" /></div>
+          <span class="dot"></span>
+          <span class="hoop"></span>
+          <svg class="tri" viewBox="0 0 40 36" fill="none" stroke="#fff" stroke-width="3"><path d="M20 3 37 33H3Z" /></svg>
         </div>
       </div>
 
       <div class="mt-20 grid items-center gap-12 lg:grid-cols-5">
-        <div class="relative mx-auto order-last w-full max-w-sm lg:order-first lg:col-span-2">
-          <div class="absolute inset-x-0 bottom-0 top-16 rounded-full bg-gradient-to-b from-brand-500 to-navy-700">
-          </div>
-          <img src="assets/isp-head.png" alt="Yusuf Rofi'i" class="relative mx-auto h-[440px] w-auto object-contain" />
+        <div class="portrait lg:col-span-2 order-first lg:order-none">
+          <div class="ring"></div>
+          <div class="circle"></div>
+          <div class="clip"><img src="assets/asep.png" alt="Asep Nurhuda" /></div>
+          <span class="dot"></span>
+          <span class="hoop"></span>
+          <svg class="tri" viewBox="0 0 40 36" fill="none" stroke="#fff" stroke-width="3"><path d="M20 3 37 33H3Z" /></svg>
         </div>
         <div class="lg:col-span-3">
-          <h3 class="text-2xl font-bold text-white">Yusuf Rofi'i</h3>
-          <p class="font-semibold text-brand-400" data-i18n="isp.role">Internet Service Provider Head</p>
+          <h3 class="text-2xl font-bold text-white">Asep Nurhuda, S.Kom., M.Kom.</h3>
+          <p class="font-semibold text-brand-400">Product Manager (Network, Cloud &amp; AI)</p>
           <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
-            <p data-i18n="ceo.p1">Born in Grobogan, Central Java, and currently residing in Samarinda, East Kalimantan, Indonesia.</p>
-            <p data-i18n="isp.p2">He began his professional career as a telecommunications technician at Telkom from 2019 to 2022, gaining
-              valuable experience and technical expertise in telecommunications infrastructure, network installation,
-              and maintenance.</p>
-            <p data-i18n="isp.p3">Throughout his career, he has developed a strong understanding of network infrastructure and
-              telecommunications systems, strengthening his technical skills and operational knowledge.</p>
-            <p data-i18n="isp.p4">In 2024, he joined PT Space Network Mediatama as the Telecommunication Infrastructure Department Head.
-              With his technical experience and dedication, he is committed to ensuring reliable network infrastructure,
-              maintaining service quality, and supporting the company's continuous growth.</p>
+            <p data-i18n="asep.p1">With an academic background in computer science, he leads the development of PT Space
+              Network Mediatama's product portfolio across network, cloud and artificial intelligence.</p>
+            <p data-i18n="asep.p2">He translates customer needs into practical solutions, from internet and managed
+              network services to SpaceHost's VPS, LLM &amp; AI and agentic AI offerings, ensuring every product is
+              reliable, scalable and ready for the future.</p>
           </div>
+        </div>
+      </div>
+
+      <div class="mt-20 grid items-center gap-12 lg:grid-cols-5">
+        <div class="lg:col-span-3">
+          <h3 class="text-2xl font-bold text-white">Muhammad Azar Alfitrah, S.Kom</h3>
+          <p class="font-semibold text-brand-400">B2B Account Executive</p>
+          <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
+            <p data-i18n="azar.p1">He builds and maintains relationships with business, enterprise and institutional
+              customers, helping them find the right connectivity, managed service and cloud solutions.</p>
+            <p data-i18n="azar.p2">Acting as the main point of contact for B2B clients, he ensures smooth communication
+              from consultation to implementation, and supports long-term partnerships built on trust and service
+              excellence.</p>
+          </div>
+        </div>
+        <div class="portrait lg:col-span-2 order-first lg:order-none">
+          <div class="ring"></div>
+          <div class="circle"></div>
+          <div class="clip"><img src="assets/azar.png" alt="Muhammad Azar Alfitrah" /></div>
+          <span class="dot"></span>
+          <span class="hoop"></span>
+          <svg class="tri" viewBox="0 0 40 36" fill="none" stroke="#fff" stroke-width="3"><path d="M20 3 37 33H3Z" /></svg>
         </div>
       </div>
     </div>
@@ -447,23 +601,28 @@
 
   <!-- ===== OUR TEAM ===== -->
   <section class="mx-auto max-w-6xl px-6 py-24">
-    <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="team.title">Our Team</h2>
+    <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="team.title">Our
+      Team</h2>
     <div class="mt-14 grid items-center gap-12 lg:grid-cols-2">
       <div>
         <h3 class="text-2xl font-bold text-white" data-i18n="field.title">Field Technical Team</h3>
         <div class="mt-5 space-y-3 text-[15px] leading-relaxed">
-          <p data-i18n="field.p1">Field Technical Team plays a vital role in ensuring stable, reliable, and high-quality internet
+          <p data-i18n="field.p1">Field Technical Team plays a vital role in ensuring stable, reliable, and high-quality
+            internet
             connectivity for our customers.</p>
-          <p data-i18n="field.p2">Specializing in Fiber to the Home (FTTH) infrastructure, our skilled technicians handle network
+          <p data-i18n="field.p2">Specializing in Fiber to the Home (FTTH) infrastructure, our skilled technicians
+            handle network
             installation, maintenance, troubleshooting, and rapid resolution of connectivity issues.</p>
-          <p data-i18n="field.p3">Through proactive maintenance and efficient technical support, our team works to minimize service
+          <p data-i18n="field.p3">Through proactive maintenance and efficient technical support, our team works to
+            minimize service
             disruptions and maintain optimal network performance.</p>
-          <p data-i18n="field.p4">With a strong commitment to professionalism and service excellence, we strive to deliver seamless
+          <p data-i18n="field.p4">With a strong commitment to professionalism and service excellence, we strive to
+            deliver seamless
             connectivity and a dependable internet experience.</p>
         </div>
       </div>
       <img src="assets/team-field.jpg" alt="SpaceNet Field Technical Team"
-        class="skew-frame aspect-[3/2] w-full object-cover" />
+        class="img-hover skew-frame aspect-[3/2] w-full object-cover" />
     </div>
   </section>
 
@@ -474,26 +633,35 @@
       <div class="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
         <div>
           <h2 class="text-3xl font-bold text-white md:text-4xl" data-i18n="slogan">We Build With Pride</h2>
-          <p class="mt-3 max-w-lg text-white/85" data-i18n="cta.desc">Internet, managed services, VPS or AI — tell us what you need and our
+          <p class="mt-3 max-w-lg text-white/85" data-i18n="cta.desc">Internet, managed services, VPS or AI: tell us
+            what you need and our
             team will get back to you.</p>
         </div>
         <div class="flex flex-wrap gap-4">
           <a href="https://wa.me/62811585255"
-            class="bg-white px-7 py-3.5 font-semibold text-brand-600 transition hover:bg-slate-100"
-            target="_blank" data-i18n="cta.wa">WhatsApp Us</a>
+            class="bg-white px-7 py-3.5 font-semibold text-brand-600 transition hover:bg-slate-100" target="_blank"
+            data-i18n="cta.wa">WhatsApp Us</a>
           <a href="mailto:spacenetworkmediatama@gmail.com"
-            class="border border-white px-7 py-3.5 font-semibold text-white transition hover:bg-white/10" data-i18n="cta.email">Send Email</a>
+            class="border border-white px-7 py-3.5 font-semibold text-white transition hover:bg-white/10"
+            data-i18n="cta.email">Send Email</a>
         </div>
       </div>
     </div>
   </section>
+
+  <a id="toTop" href="#top" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-brand-500 text-white shadow-lg shadow-brand-500/40 hover:bg-brand-600">
+    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+      stroke-linejoin="round"><path d="m6 15 6-6 6 6" /></svg>
+  </a>
 
   <!-- ===== FOOTER ===== -->
   <footer class="border-t border-white/5">
     <div
       class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-8 text-sm md:flex-row md:items-center">
       <img src="assets/logo-white.png" alt="SpaceNet" class="h-8 w-auto" />
-      <p>© <span id="year"></span> PT Space Network Mediatama · <span data-i18n="footer.loc">Samarinda - East Kalimantan</span></p>
+      <p>© <span id="year"></span> PT Space Network Mediatama · <span data-i18n="footer.loc">Samarinda - East
+          Kalimantan</span></p>
       <p class="text-slate-400">www.spacenetworkmediatama.com</p>
     </div>
   </footer>
@@ -514,13 +682,11 @@
       'nav.talk': 'Hubungi Kami',
       'hero1.tag': 'PROFIL PERUSAHAAN',
       'slogan': 'Kami Membangun dengan Bangga',
-      'hero1.est': 'Berdiri sejak 2024<br />Samarinda - Kalimantan Timur',
+      'hero.desc': 'Penyedia layanan internet, layanan jaringan terkelola, serta solusi cloud &amp; AI melalui SpaceHost, melayani rumah, bisnis, dan institusi dari Samarinda, Kalimantan Timur.',
+      'hero.s1': 'Berdiri',
+      'hero.s2': 'Layanan',
+      'hero.s3': 'Berbasis di',
       'btn.details': 'Lihat detail',
-      'btn.next': 'Slide Berikutnya',
-      'hero2.title': 'Teknologi yang Aman, Skalabel &amp; Andal',
-      'hero2.desc': 'Layanan Managed Service Provider (MSP) kami menghadirkan solusi infrastruktur TI dan manajemen jaringan yang menyeluruh untuk mendukung operasional bisnis yang andal dan efisien.',
-      'hero3.title': 'Cloud, VPS &amp; AI untuk Masa Depan',
-      'hero3.desc': 'Sewa VPS, penyedia LLM &amp; AI, serta solusi agentic AI untuk mendukung bisnis Anda di era berikutnya.',
       'banner.title': 'Profil Perusahaan 2026',
       'about.title': 'Tentang Perusahaan',
       'about.p1': 'Berdiri pada tahun 2024, <strong class="text-white">PT Space Network Mediatama</strong> didirikan dengan visi untuk mendorong inovasi, membangun koneksi yang bermakna, dan menciptakan peluang tanpa batas melalui teknologi dan konektivitas digital.',
@@ -555,7 +721,7 @@
       'noc.p3': 'Bekerja sama erat dengan tim teknis lapangan, NOC memastikan koordinasi yang lancar, meminimalkan downtime, dan menjaga performa jaringan tetap optimal.',
       'noc.p4': 'Dengan komitmen kuat terhadap keandalan dan keunggulan operasional, kami berupaya memberikan konektivitas tanpa gangguan dan pengalaman internet berkualitas tinggi secara konsisten bagi pelanggan kami.',
       'sh.tag': 'ANAK PERUSAHAAN KAMI',
-      'sh.title': 'Space<span class="text-brand-500">Host</span> — infrastruktur cloud &amp; AI',
+      'sh.title': 'Space<span class="text-brand-500">Host</span>: infrastruktur cloud &amp; AI',
       'sh.desc': 'SpaceHost memperluas keahlian jaringan kami ke ranah cloud: komputasi, model AI, dan agen otonom, semuanya dibangun di atas infrastruktur yang andal.',
       'sh.go': 'Kunjungi SpaceHost',
       'vps.title': 'Sewa VPS',
@@ -568,7 +734,7 @@
       'llm.f1': 'API AI siap pakai',
       'llm.f2': 'Inferensi berbasis GPU',
       'llm.f3': 'Integrasi model kustom',
-      'agent.desc': 'Agen AI yang mampu merencanakan dan menjalankan tugas secara mandiri — mengotomatiskan layanan pelanggan, operasional, dan alur kerja bisnis.',
+      'agent.desc': 'Agen AI yang mampu merencanakan dan menjalankan tugas secara mandiri untuk mengotomatiskan layanan pelanggan, operasional, dan alur kerja bisnis.',
       'agent.f1': 'Otomatisasi alur kerja',
       'agent.f2': 'Integrasi dengan sistem Anda',
       'agent.f3': 'Desain, deploy &amp; pemeliharaan',
@@ -577,19 +743,19 @@
       'ceo.p2': 'Ia memulai karier profesionalnya sebagai teknisi telekomunikasi di Telkom pada tahun 2018 hingga 2020, memperoleh pengalaman berharga dan keahlian teknis di bidang infrastruktur jaringan dan layanan telekomunikasi.',
       'ceo.p3': 'Ia kemudian mengembangkan kariernya di Borneo Network Solution, memperkuat pengetahuan dan pengalamannya di bidang konektivitas internet dan solusi jaringan.',
       'ceo.p4': 'Pada tahun 2024, ia mendirikan PT Space Network Mediatama dan saat ini menjabat sebagai Chief Executive Officer. Didorong oleh pengalaman dan visinya, ia berkomitmen menghadirkan layanan internet yang berkualitas, andal, dan terjangkau sambil terus memperluas konektivitas digital.',
-      'isp.role': 'Kepala Internet Service Provider',
-      'isp.p2': 'Ia memulai karier profesionalnya sebagai teknisi telekomunikasi di Telkom pada tahun 2019 hingga 2022, memperoleh pengalaman berharga dan keahlian teknis di bidang infrastruktur telekomunikasi, instalasi jaringan, dan pemeliharaan.',
-      'isp.p3': 'Sepanjang kariernya, ia telah membangun pemahaman yang kuat tentang infrastruktur jaringan dan sistem telekomunikasi, sehingga memperkuat keterampilan teknis dan pengetahuan operasionalnya.',
-      'isp.p4': 'Pada tahun 2024, ia bergabung dengan PT Space Network Mediatama sebagai Kepala Departemen Infrastruktur Telekomunikasi. Dengan pengalaman teknis dan dedikasinya, ia berkomitmen memastikan infrastruktur jaringan yang andal, menjaga kualitas layanan, dan mendukung pertumbuhan perusahaan yang berkelanjutan.',
       'team.title': 'Tim Kami',
       'field.title': 'Tim Teknis Lapangan',
       'field.p1': 'Tim Teknis Lapangan memegang peran penting dalam memastikan konektivitas internet yang stabil, andal, dan berkualitas tinggi bagi pelanggan kami.',
       'field.p2': 'Dengan spesialisasi pada infrastruktur Fiber to the Home (FTTH), teknisi kami yang terampil menangani instalasi jaringan, pemeliharaan, troubleshooting, dan penyelesaian cepat masalah konektivitas.',
       'field.p3': 'Melalui pemeliharaan proaktif dan dukungan teknis yang efisien, tim kami bekerja untuk meminimalkan gangguan layanan dan menjaga performa jaringan tetap optimal.',
       'field.p4': 'Dengan komitmen kuat terhadap profesionalisme dan keunggulan layanan, kami berupaya menghadirkan konektivitas yang lancar dan pengalaman internet yang dapat diandalkan.',
-      'cta.desc': 'Internet, layanan terkelola, VPS, atau AI — sampaikan kebutuhan Anda dan tim kami akan segera menghubungi Anda.',
+      'cta.desc': 'Internet, layanan terkelola, VPS, atau AI, sampaikan kebutuhan Anda dan tim kami akan segera menghubungi Anda.',
       'cta.wa': 'WhatsApp Kami',
       'cta.email': 'Kirim Email',
+      'asep.p1': 'Dengan latar belakang akademik di bidang ilmu komputer, beliau memimpin pengembangan portofolio produk PT Space Network Mediatama di bidang jaringan, cloud, dan kecerdasan buatan.',
+      'asep.p2': 'Beliau menerjemahkan kebutuhan pelanggan menjadi solusi yang tepat guna, mulai dari layanan internet dan jaringan terkelola hingga layanan VPS, LLM &amp; AI, serta agentic AI dari SpaceHost, sehingga setiap produk andal, skalabel, dan siap untuk masa depan.',
+      'azar.p1': 'Beliau membangun dan menjaga hubungan dengan pelanggan bisnis, korporasi, dan institusi, membantu mereka menemukan solusi konektivitas, layanan terkelola, dan cloud yang tepat.',
+      'azar.p2': 'Sebagai narahubung utama bagi klien B2B, beliau memastikan komunikasi yang lancar sejak konsultasi hingga implementasi, serta mendukung kemitraan jangka panjang yang dibangun atas dasar kepercayaan dan keunggulan layanan.',
       'footer.loc': 'Samarinda - Kalimantan Timur',
     };
 
@@ -617,25 +783,55 @@
     const browserLang = (navigator.language || '').toLowerCase().startsWith('id') ? 'id' : 'en';
     setLang(saved === 'id' || saved === 'en' ? saved : browserLang);
 
-    // ===== Hero slider =====
-    const slides = document.querySelectorAll('.slide');
-    const dots = document.querySelectorAll('.dot');
-    let current = 0, timer;
-    function show(i) {
-      current = (i + slides.length) % slides.length;
-      slides.forEach((s, k) => s.classList.toggle('active', k === current));
-      dots.forEach((d, k) => {
-        d.classList.toggle('w-8', k === current);
-        d.classList.toggle('bg-brand-500', k === current);
-        d.classList.toggle('w-1.5', k !== current);
-        d.classList.toggle('bg-white', k !== current);
+
+    // ===== Scroll animations =====
+    const sections = [...document.querySelectorAll('main section, body > section')].slice(1); // skip hero
+    sections.forEach(sec => {
+      sec.querySelectorAll('h2, .grid > *, .portrait, article, dl, section > p').forEach(el => {
+        if (el.closest('.reveal') || el.closest('.hero-in')) return;
+        el.classList.add('reveal');
+        if (el.classList.contains('portrait')) el.classList.add('zoom');
+        else if (el.matches('img') && el.closest('.lg\\:grid-cols-2, .lg\\:grid-cols-5')) {
+          const first = el === el.parentElement.firstElementChild;
+          el.classList.add(first ? 'from-left' : 'from-right');
+        }
+        const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+        el.style.setProperty('--d', Math.min(sibs.indexOf(el), 5) * 110 + 'ms');
       });
-      clearInterval(timer);
-      timer = setInterval(() => show(current + 1), 6000);
+    });
+    let pending = [...document.querySelectorAll('.reveal')];
+    function revealCheck() {
+      const limit = innerHeight * 0.92;
+      pending = pending.filter(el => {
+        if (el.getBoundingClientRect().top < limit) { el.classList.add('in'); return false; }
+        return true;
+      });
     }
-    document.querySelectorAll('.next-slide').forEach(b => b.onclick = () => show(current + 1));
-    dots.forEach((d, k) => d.onclick = () => show(k));
-    show(0);
+
+    // ===== Header shadow, progress bar, back-to-top, active menu =====
+    const header = document.getElementById('top'), bar = document.getElementById('progress'),
+      toTop = document.getElementById('toTop');
+    const navLinks = [...document.querySelectorAll('nav ul a[href^="#"]')];
+    const ON = ['border-b-2', 'border-brand-500', 'bg-brand-500/15', 'font-semibold', 'text-white'];
+    function onScroll() {
+      revealCheck();
+      const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      header.classList.toggle('scrolled', y > 10);
+      bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+      toTop.classList.toggle('show', y > 600);
+      let cur = '#top';
+      ['#about', '#services', '#team'].forEach(id => {
+        const el = document.querySelector(id);
+        if (el && el.getBoundingClientRect().top < innerHeight * 0.35) cur = id;
+      });
+      navLinks.forEach(a => {
+        const on = a.getAttribute('href') === cur;
+        ON.forEach(c => a.classList.toggle(c, on));
+        a.classList.toggle('text-slate-200', !on);
+      });
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   </script>
 </body>
 

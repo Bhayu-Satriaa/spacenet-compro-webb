@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Company Profile | PT Space Network Mediatama</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e5e7eb; }
+  body { font-family: 'Poppins', sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root { --teal: #1e9bc6; --dark: #164a5e; --navy: #1f3b66; }
+
+  .page { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; page-break-after: always; break-after: page; }
+  @media screen { .page { margin: 20px auto; box-shadow: 0 4px 20px rgba(0,0,0,.15); } }
+
+  /* shared header / footer */
+  .head { position: absolute; top: 44px; left: 64px; font-size: 18px; line-height: 1.25; }
+  .head b { display: block; color: var(--teal); font-weight: 600; }
+  .mark { position: absolute; top: 36px; right: 56px; width: 76px; filter: invert(48%) sepia(77%) saturate(560%) hue-rotate(160deg) brightness(92%); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(90deg, var(--teal), var(--navy)); }
+
+  h2.title { font-size: 46px; font-weight: 700; color: var(--dark); line-height: 1.05; border-left: 6px solid var(--teal); padding-left: 16px; }
+  h3 { font-size: 34px; font-weight: 700; color: var(--dark); line-height: 1.1; }
+  .role { font-size: 22px; font-weight: 600; color: var(--teal); margin-top: 4px; }
+  p { font-size: 16.5px; line-height: 1.45; }
+  .body p + p { margin-top: 12px; }
+  .about p { font-size: 15px; line-height: 1.42; }
+  .about p + p { margin-top: 9px; }
+
+  .skew { clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); object-fit: cover; }
+  .skew-frame { position: absolute; clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); background: var(--teal); padding: 3px; }
+  .skew-frame img { width: 100%; height: 100%; object-fit: cover; display: block; clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
+
+  /* cover */
+  .bg-lines { position: absolute; inset: 0; background:
+      linear-gradient(45deg, transparent 49.6%, #eef1f4 49.6%, #eef1f4 50.4%, transparent 50.4%) 0 0/360px 360px,
+      linear-gradient(-45deg, transparent 49.6%, #eef1f4 49.6%, #eef1f4 50.4%, transparent 50.4%) 0 0/360px 360px; }
+
+  .portrait { position: absolute; }
+  .portrait .ring { position: absolute; left: 4%; right: 4%; bottom: 0; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(30,155,230,.55); }
+  .portrait .circle { position: absolute; left: 9%; right: 9%; bottom: 4.5%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 78% 72%, rgba(36,67,111,.85) 0 22%, transparent 23%), radial-gradient(circle at 18% 30%, rgba(63,178,245,.9) 0 20%, transparent 21%), linear-gradient(160deg, #3fb2f5, #1683c7 55%, #24436f); }
+  .portrait .clip { position: absolute; left: 9%; right: 9%; bottom: 4.5%; top: 0; overflow: hidden; border-radius: 0 0 9999px 9999px; }
+  .portrait .clip img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; }
+  .portrait .dot { position: absolute; left: 0; top: 58%; width: 16%; aspect-ratio: 1; border-radius: 50%; background: #3fb2f5; }
+  .portrait .hoop { position: absolute; right: 1%; bottom: 20%; width: 15%; aspect-ratio: 1; border-radius: 50%; border: 4px solid #8fd3ff; }
+
+  .kf { display: flex; align-items: center; gap: 26px; margin-bottom: 16px; }
+  .kf img { width: 78px; height: 78px; object-fit: contain; flex-shrink: 0; }
+  .kf div { flex: 1; color: #fff; border-radius: 14px; padding: 14px 24px; background: linear-gradient(90deg, #1f9fc7, #24436f); }
+  .kf strong { display: block; font-size: 24px; font-weight: 700; }
+  .kf span { font-size: 15.5px; line-height: 1.4; display: block; }
+
+  .partner { flex: 1; border: 2px solid #d7e6ee; border-radius: 22px; padding: 40px 36px; text-align: center; background: #fbfdfe; }
+  .wordmark { height: 150px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(90deg, #eaf6fb, #eef2f8); margin-bottom: 26px; }
+  .wordmark span { font-size: 46px; font-weight: 700; letter-spacing: .5px; color: var(--dark); }
+  .partner h4 { font-size: 24px; font-weight: 700; color: var(--dark); }
+  .partner .tag { color: var(--teal); font-weight: 600; font-size: 16px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page">
+  <div class="bg-lines"></div>
+  <img src="../assets/logo.png" style="position:absolute;top:44px;left:64px;width:360px" alt="SpaceNet" />
+  <div style="position:absolute;left:64px;top:300px">
+    <p style="font-size:34px;letter-spacing:9px;font-weight:400">COMPANY PROFILE</p>
+    <p style="font-size:46px;font-weight:700;color:var(--dark);line-height:1.15;margin-top:6px;width:600px">PT Space Network Mediatama</p>
+    <p style="font-size:32px;font-weight:700;color:var(--teal);line-height:1.2">We Build With Pride</p>
+    <p style="font-size:21px;margin-top:26px;line-height:1.35">Established in 2024<br />Samarinda - East Kalimantan</p>
+    <p style="display:inline-block;margin-top:22px;background:#4aa8c7;color:#fff;border-radius:30px;padding:6px 38px;font-size:19px;font-family:Georgia,serif">www.spacenetworkmediatama.com</p>
+  </div>
+  <div class="skew-frame" style="left:690px;top:250px;width:180px;height:300px"><img src="../assets/hero-field-team.jpg" style="object-position:12% 50%" alt="" /></div>
+  <div class="skew-frame" style="left:850px;top:290px;width:180px;height:300px"><img src="../assets/hero-field-team.jpg" style="object-position:55% 50%" alt="" /></div>
+  <div class="skew-frame" style="left:1010px;top:250px;width:200px;height:300px"><img src="../assets/hero-field-team.jpg" style="object-position:95% 50%" alt="" /></div>
+</section>
+
+<!-- 2. COMPANY PROFILE 2026 -->
+<section class="page" style="background:#1e9bc6">
+  <img src="../assets/field-blue.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:multiply" alt="" />
+  <div style="position:absolute;inset:0;background:rgba(30,155,198,.55)"></div>
+  <img src="../assets/logo-white.png" style="position:absolute;top:40px;left:50%;transform:translateX(-50%);width:400px" alt="SpaceNet" />
+  <p style="position:absolute;top:280px;width:100%;text-align:center;color:#fff;font-size:64px;font-weight:700;line-height:1.2;letter-spacing:2px">Company Profile<br />2026</p>
+  <p style="position:absolute;bottom:40px;width:100%;text-align:center;color:#fff;font-size:22px;font-weight:500">www.spacenetworkmediatama.com</p>
+</section>
+
+<!-- 3. ABOUT -->
+<section class="page">
+  <div class="head">Company Profile<b>PT Space Network Mediatama</b></div>
+  <img class="mark" src="../assets/logo-mark.png" alt="" />
+  <div style="position:absolute;left:84px;top:130px;width:700px">
+    <h2 class="title">About The<br />Company</h2>
+    <div class="body about" style="margin-top:18px">
+      <p>Established in 2024, <b>PT Space Network Mediatama</b> was founded with a vision to drive innovation, build meaningful connections, and create endless opportunities through technology and digital connectivity.</p>
+      <p>Our journey began in 2024 under the leadership of our founder and CEO, <b>Muhammad Muhaeminan</b>. Built upon the values of integrity, innovation, and continuous growth, PT Space Network Mediatama is committed to delivering reliable network solutions and contributing to the advancement of digital technology.</p>
+      <p>The name Space Network Mediatama reflects our philosophy of limitless possibilities and continuous progress. Inspired by a rocket launching into outer space, it symbolizes our determination to keep moving forward, reaching greater heights, overcoming challenges, and exploring new opportunities beyond boundaries.</p>
+      <p>Just as a rocket rises higher toward the vast universe, we believe that growth has no limits. With a strong commitment to excellence, innovation, and customer satisfaction, PT Space Network Mediatama aspires to become a trusted company that connects people, empowers communities, and builds a better digital future.</p>
+    </div>
+  </div>
+  <div style="position:absolute;right:-330px;top:250px;width:760px;height:760px;border-radius:50%;overflow:hidden">
+    <img src="../assets/fiber-blue.jpg" style="width:100%;height:100%;object-fit:cover" alt="" />
+    <div style="position:absolute;left:190px;top:190px;width:380px;height:380px;border-radius:50%;background:#fff"></div>
+  </div>
+</section>
+
+<!-- 4. VISION & MISSION -->
+<section class="page">
+  <div class="head">Company Profile<b>PT Space Network Mediatama</b></div>
+  <img class="mark" src="../assets/logo-mark.png" alt="" />
+  <img src="../assets/office.jpg" style="position:absolute;left:0;top:200px;width:360px;height:380px;object-fit:cover;border-radius:0 30px 30px 0" alt="SpaceNet office" />
+  <div style="position:absolute;left:440px;top:170px;width:760px">
+    <h2 class="title" style="font-size:52px">Vision &amp; Mission</h2>
+    <h3 style="margin:34px 0 0 18px;font-size:32px">Our Vision</h3>
+    <p style="margin:8px 0 0 18px;font-size:18px">We are committed to delivering exceptional quality at affordable prices, ensuring reliable solutions without compromising excellence.</p>
+    <h3 style="margin:34px 0 14px 18px;font-size:32px">Our Mission</h3>
+    <div style="margin-left:18px;font-size:18px;line-height:2">
+      <div><span style="color:var(--dark)">✦</span>&nbsp; Delivering high-quality internet services at affordable prices.</div>
+      <div><span style="color:var(--dark)">✦</span>&nbsp; Providing fast, stable, and reliable connectivity.</div>
+      <div><span style="color:var(--dark)">✦</span>&nbsp; Prioritizing customer satisfaction through excellent service.</div>
+      <div><span style="color:var(--dark)">✦</span>&nbsp; Continuously innovating to connect a better digital future.</div>
+    </div>
+  </div>
+  <div class="bar"></div>
+</section>
+
+<!-- 5. KEY FACTORS -->
+<section class="page">
+  <div class="head">Company Profile<b>PT Space Network Mediatama</b></div>
+  <img class="mark" src="../assets/logo-mark.png" alt="" />
+  <div style="position:absolute;left:84px;right:84px;top:150px">
+    <h2 class="title" style="margin-bottom:26px">Key Factors</h2>
+    <div class="kf"><img src="../assets/icon-quality.png" alt="" /><div><strong>Quality</strong><span>We are committed to delivering high-quality internet services through stable connections, reliable performance, and continuous improvements to ensure customer satisfaction.</span></div></div>
+    <div class="kf"><img src="../assets/icon-relations.png" alt="" /><div><strong>Relations</strong><span>We believe that trust and communication are the foundation of strong relationships. We strive to build lasting connections with our customers, partners, and communities.</span></div></div>
+    <div class="kf"><img src="../assets/icon-alignment.png" alt="" /><div><strong>Alignment</strong><span>We believe that quality and affordability should go hand in hand. By aligning innovation, performance, and customer needs, we strive to deliver the best internet experience.</span></div></div>
+    <div class="kf"><img src="../assets/icon-affordability.png" alt="" /><div><strong>Affordability</strong><span>We are dedicated to providing high-quality internet services at competitive and affordable prices.</span></div></div>
+  </div>
+</section>
+
+<!-- 6. MANAGEMENT: CEO -->
+<section class="page">
+  <div class="head">Company Profile<b>PT Space Network Mediatama</b></div>
+  <img class="mark" src="../assets/logo-mark.png" alt="" />
+  <div style="position:absolute;left:84px;top:150px;width:680px">
+    <h2 class="title">Management</h2>
+    <h3 style="margin-top:28px">Muhammad Muhaeminan</h3>
+    <p class="role">Chief Executive Officer</p>
+    <div class="body" style="margin-top:14px">
+      <p>Born in Grobogan, Central Java, and currently residing in Samarinda, East Kalimantan, Indonesia.</p>
+      <p>He began his professional career as a telecommunications technician at Telkom from 2018 to 2020, gaining valuable experience and technical expertise in network infrastructure and telecommunications services.</p>
+      <p>He further developed his career at Borneo Network Solution, strengthening his knowledge and experience in internet connectivity and network solutions.</p>
+      <p>In 2024, he founded PT Space Network Mediatama, where he currently serves as Chief Executive Officer. Driven by his experience and vision, he is committed to delivering high-quality, reliable, and affordable internet services while continuously expanding digital connectivity.</p>
+    </div>
+  </div>
+  <div class="portrait" style="right:80px;bottom:50px;width:430px;height:482px"><div class="ring"></div><div class="circle"></div><div class="clip"><img src="../assets/ceo.png" alt="Muhammad Muhaeminan" /></div><span class="dot"></span><span class="hoop"></span></div>
+  <div class="bar"></div>
+</section>
+
+<!-- 7. PRODUCT & BUSINESS TEAM -->
+<section class="page">
+  <div class="head">Company Profile<b>PT Space Network Mediatama</b></div>
+  <img class="mark" src="../assets/logo-mark.png" alt="" />
+  <div style="position:absolute;left:84px;right:84px;top:140px;display:flex;gap:56px">
+    <div style="flex:1;display:flex;gap:26px">
+      <div class="portrait" style="position:relative;width:230px;height:258px;flex-shrink:0"><div class="ring"></div><div class="circle"></div><div class="clip"><img src="../assets/asep.png" alt="Asep Nurhuda" /></div><span class="dot"></span><span class="hoop"></span></div>
+      <div style="padding-top:90px">
+        <h3 style="font-size:25px">Asep Nurhuda, S.Kom., M.Kom.</h3>
+        <p class="role" style="font-size:17px">Product Manager<br />(Network, Cloud &amp; AI)</p>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;gap:26px">
+      <div class="portrait" style="position:relative;width:230px;height:258px;flex-shrink:0"><div class="ring"></div><div class="circle"></div><div class="clip"><img src="../assets/azar.png" alt="Muhammad Azar Alfitrah" /></div><span class="dot"></span><span class="hoop"></span></div>
+      <div style="padding-top:90px">
+        <h3 style="font-size:25px">Muhammad Azar Alfitrah, S.Kom</h3>
+        <p class="role" style="font-size:17px">B2B Account Executive</p>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:84px;right:84px;top:430px;display:flex;gap:56px">
+    <div class="body" style="flex:1">
+      <p>With an academic background in computer science, he leads the development of PT Space Network Mediatama's product portfolio across network, cloud and artificial intelligence.</p>
+      <p>He translates customer needs into practical solutions, from internet and managed network services to SpaceHost's VPS, LLM &amp; AI and agentic AI offerings, ensuring every product is reliable, scalable and ready for the future.</p>
+    </div>
+    <div class="body" style="flex:1">
+      <p>He builds and maintains relationships with business, enterprise and institutional customers, helping them find the right connectivity, managed service and cloud solutions.</p>
+      <p>Acting as the main point of contact for B2B clients, he ensures smooth communication from consultation to implementation, and supports long-term partnerships built on trust and service excellence.</p>
+    </div>
+  </div>
+  <div class="bar"></div>
+</section>
+
+<!-- 8. OUR TEAM -->
+<section class="page">
+  <div class="head">Company Profile<b>PT Space Network Mediatama</b></div>
+  <img class="mark" src="../assets/logo-mark.png" alt="" />
+  <div style="position:absolute;left:84px;top:150px;width:560px">
+    <h2 class="title">Our Team</h2>
+    <h3 style="margin-top:28px">Field Technical Team</h3>
+    <div class="body" style="margin-top:14px">
+      <p>Field Technical Team plays a vital role in ensuring stable, reliable, and high-quality internet connectivity for our customers.</p>
+      <p>Specializing in Fiber to the Home (FTTH) infrastructure, our skilled technicians handle network installation, maintenance, troubleshooting, and rapid resolution of connectivity issues.</p>
+      <p>Through proactive maintenance and efficient technical support, our team works to minimize service disruptions and maintain optimal network performance.</p>
+      <p>With a strong commitment to professionalism and service excellence, we strive to deliver seamless connectivity and a dependable internet experience.</p>
+    </div>
+  </div>
+  <div class="skew-frame" style="left:680px;top:220px;width:520px;height:330px"><img src="../assets/team-field.jpg" alt="Field Technical Team" /></div>
+  <div class="bar"></div>
+</section>
+
+<!-- 9. NOC -->
+<section class="page">
+  <div class="head">Company Profile<b>PT Space Network Mediatama</b></div>
+  <img class="mark" src="../assets/logo-mark.png" alt="" />
+  <div style="position:absolute;left:84px;top:190px;width:560px">
+    <h3>Network Operations Center</h3>
+    <div class="body" style="margin-top:16px">
+      <p>Our Network Operations Center (NOC) Team plays a critical role in monitoring, managing, and maintaining the stability and performance of our network infrastructure.</p>
+      <p>Through continuous network monitoring and real-time analysis, our dedicated team proactively identifies potential issues, responds to network disruptions, and ensures efficient problem resolution.</p>
+      <p>Working closely with our field technical team, the NOC ensures seamless coordination, minimizes downtime, and maintains optimal network performance.</p>
+      <p>With a strong commitment to reliability and operational excellence, we strive to deliver uninterrupted connectivity and a consistently high-quality internet experience for our customers.</p>
+    </div>
+  </div>
+  <div class="skew-frame" style="left:680px;top:220px;width:520px;height:330px"><img src="../assets/noc.jpg" alt="NOC Team" /></div>
+  <div class="bar"></div>
+</section>
+
+<!-- 10. MSP -->
+<section class="page">
+  <div class="head">Company Profile<b>PT Space Network Mediatama</b></div>
+  <img class="mark" src="../assets/logo-mark.png" alt="" />
+  <div style="position:absolute;left:84px;top:190px;width:560px">
+    <h3>Manage Service Provider</h3>
+    <div class="body" style="margin-top:16px">
+      <p>Our Managed Service Provider (MSP) services deliver comprehensive IT infrastructure and network management solutions to support reliable and efficient business operations.</p>
+      <p>Through proactive monitoring, preventive maintenance, and professional technical support, we ensure network stability, optimal performance, and efficient resolution of technical issues.</p>
+      <p>Our experienced team provides integrated solutions, including network management, infrastructure maintenance, and continuous service optimization to minimize operational disruptions.</p>
+      <p>With a commitment to reliability, efficiency, and service excellence, PT Space Network Mediatama empowers businesses with secure, scalable, and dependable technology solutions.</p>
+    </div>
+  </div>
+  <div class="skew-frame" style="left:680px;top:165px;width:270px;height:170px"><img src="../assets/msp-pole.jpg" alt="" /></div>
+  <div class="skew-frame" style="left:930px;top:165px;width:270px;height:170px"><img src="../assets/msp-cable.jpg" alt="" /></div>
+  <div class="skew-frame" style="left:700px;top:350px;width:500px;height:230px"><img src="../assets/msp-team.jpg" alt="MSP Team" /></div>
+  <div class="bar"></div>
+</section>
+
+<!-- 11. PARTNERS (new) -->
+<section class="page">
+  <div class="head">Company Profile<b>PT Space Network Mediatama</b></div>
+  <img class="mark" src="../assets/logo-mark.png" alt="" />
+  <div style="position:absolute;left:84px;right:84px;top:150px">
+    <h2 class="title">Our Partners</h2>
+    <p style="margin-top:18px;max-width:820px;font-size:18px">We collaborate with trusted network and infrastructure providers to strengthen our services and deliver reliable connectivity to our customers.</p>
+    <div style="display:flex;gap:40px;margin-top:40px">
+      <div class="partner">
+        <div class="wordmark" style="background:#fff;border:1px solid #e3ecf1"><img src="../assets/partner-lintasarta.png" alt="Lintasarta" style="height:92px" /></div>
+        <h4>PT Aplikanusa Lintasarta</h4>
+        <p class="tag">Strategic Partner</p>
+      </div>
+      <div class="partner">
+        <div class="wordmark" style="background:#fff;border:1px solid #e3ecf1"><img src="../assets/partner-telkom.png" alt="Telkom Indonesia" style="height:118px" /></div>
+        <h4>PT Telkom Indonesia</h4>
+        <p class="tag">Strategic Partner</p>
+      </div>
+    </div>
+  </div>
+  <div class="bar"></div>
+</section>
+
+<!-- 12. CLOSING -->
+<section class="page" style="background:#1e9bc6">
+  <img src="../assets/hero-field-team.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25" alt="" />
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,155,198,.92),rgba(31,59,102,.9))"></div>
+  <div style="position:absolute;left:0;right:0;top:150px;text-align:center;color:#fff">
+    <img src="../assets/logo-white.png" style="width:380px" alt="SpaceNet" />
+    <p style="font-size:56px;font-weight:700;margin-top:34px">Thank You</p>
+    <p style="font-size:26px;font-weight:500;opacity:.9">We Build With Pride</p>
+    <div style="display:flex;justify-content:center;gap:60px;margin-top:50px;font-size:19px">
+      <div>+62 811-585-255</div>
+      <div>spacenetworkmediatama@gmail.com</div>
+      <div>www.spacenetworkmediatama.com</div>
+    </div>
+    <p style="margin-top:16px;font-size:17px;opacity:.85">Samarinda - East Kalimantan</p>
+  </div>
+</section>
+
+</body>
+</html>
