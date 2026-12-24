@@ -864,6 +864,13 @@
     }
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    // "#top" is the sticky header, which is always on screen, so scroll to the page top explicitly.
+    document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', location.pathname + location.search);
+    }));
   </script>
 </body>
 
