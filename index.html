@@ -534,7 +534,7 @@
             class="inline-flex items-center gap-3 border border-white/15 px-7 py-3.5 font-semibold text-white transition hover:border-brand-400 hover:text-brand-400"
             data-i18n="nav.talk">Let's Talk</a>
         </div>
-        <dl class="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-6 text-sm">
+        <dl class="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/10 pt-6 text-sm">
           <div>
             <dt class="text-slate-400" data-i18n="hero.s1">Established</dt>
             <dd class="mt-1 text-base font-bold text-white sm:text-lg">2024</dd>
@@ -545,7 +545,7 @@
           </div>
           <div>
             <dt class="text-slate-400" data-i18n="hero.s3">Based in</dt>
-            <dd class="mt-1 text-base font-bold text-white sm:text-lg">Samarinda</dd>
+            <dd class="mt-1 text-base font-bold leading-snug text-white sm:text-lg" data-i18n="hero.s3v">East Kalimantan, Samarinda</dd>
           </div>
         </dl>
       </div>
@@ -646,7 +646,7 @@
         <p class="mt-3 text-[15px] leading-relaxed" data-i18n="vm.vision.p">We are committed to delivering exceptional
           quality at affordable
           prices, ensuring reliable solutions without compromising excellence.</p>
-        <h3 class="mt-8 text-xl font-bold text-white" data-i18n="vm.mission">Our Mision</h3>
+        <h3 class="mt-8 text-xl font-bold text-white" data-i18n="vm.mission">Our Mission</h3>
         <ul class="mt-4 space-y-3 text-[15px]">
           <li class="flex gap-3"><span class="text-brand-400">✦</span><span data-i18n="vm.m1">Delivering high-quality
               internet services at
@@ -1034,6 +1034,47 @@
     </div>
   </section>
 
+  <!-- ===== PARTNERS ===== -->
+  <section id="partners" class="bg-navy-900 py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="border-l-4 border-brand-500 pl-4 text-3xl font-bold text-white md:text-4xl" data-i18n="partners.title">
+        Our Partners</h2>
+      <p class="mt-5 max-w-3xl text-[15px] leading-relaxed" data-i18n="partners.desc">We collaborate with trusted
+        network and infrastructure providers and educational institutions to strengthen our services, deliver reliable
+        connectivity and grow digital talent in East Kalimantan.</p>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="lift rounded-3xl border border-white/10 bg-navy-800/60 p-7 text-center">
+          <div class="grid h-36 place-items-center rounded-2xl bg-white">
+            <img src="assets/partner-lintasarta.png" alt="Lintasarta" class="h-14 w-auto object-contain" />
+          </div>
+          <h3 class="mt-6 flex min-h-[3.5rem] items-center justify-center text-lg font-bold leading-7 text-white">PT Aplikanusa Lintasarta</h3>
+          <p class="mt-1 text-sm font-semibold text-brand-400" data-i18n="partners.tag">Strategic Partner</p>
+        </div>
+        <div class="lift rounded-3xl border border-white/10 bg-navy-800/60 p-7 text-center">
+          <div class="grid h-36 place-items-center rounded-2xl bg-white">
+            <img src="assets/partner-telkom.png" alt="Telkom Indonesia" class="h-[4.5rem] w-auto object-contain" />
+          </div>
+          <h3 class="mt-6 flex min-h-[3.5rem] items-center justify-center text-lg font-bold leading-7 text-white">PT Telkom Indonesia</h3>
+          <p class="mt-1 text-sm font-semibold text-brand-400" data-i18n="partners.tag">Strategic Partner</p>
+        </div>
+        <div class="lift rounded-3xl border border-white/10 bg-navy-800/60 p-7 text-center">
+          <div class="grid h-36 place-items-center rounded-2xl bg-white">
+            <img src="assets/partner-politani.png" alt="Politeknik Pertanian Negeri Samarinda" class="h-28 w-auto object-contain" />
+          </div>
+          <h3 class="mt-6 flex min-h-[3.5rem] items-center justify-center text-lg font-bold leading-7 text-white">Politeknik Pertanian Negeri Samarinda</h3>
+          <p class="mt-1 text-sm font-semibold text-brand-400" data-i18n="partners.edu">Education Partner</p>
+        </div>
+        <div class="lift rounded-3xl border border-white/10 bg-navy-800/60 p-7 text-center">
+          <div class="grid h-36 place-items-center rounded-2xl bg-white">
+            <img src="assets/partner-smkn7.png" alt="SMK Negeri 7 Samarinda" class="h-28 w-auto object-contain" />
+          </div>
+          <h3 class="mt-6 flex min-h-[3.5rem] items-center justify-center text-lg font-bold leading-7 text-white">SMK Negeri 7 Samarinda</h3>
+          <p class="mt-1 text-sm font-semibold text-brand-400" data-i18n="partners.edu">Education Partner</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== CTA / CONTACT ===== -->
   <section id="contact" class="mx-auto max-w-6xl px-6 pb-24">
     <div class="relative overflow-hidden rounded-3xl bg-brand-500 px-8 py-14 md:px-14">
@@ -1096,6 +1137,7 @@
       'hero.s1': 'Berdiri',
       'hero.s2': 'Layanan',
       'hero.s3': 'Berbasis di',
+      'hero.s3v': 'Kalimantan Timur, Samarinda',
       'btn.details': 'Lihat detail',
       'banner.title': 'Profil Perusahaan 2026',
       'about.title': 'Tentang Perusahaan',
@@ -1170,6 +1212,10 @@
       'nugraha.p2': 'Bekerja erat dengan tim produk dan penjualan, beliau menerjemahkan kebutuhan menjadi rancangan, perhitungan kapasitas, dan rencana implementasi yang jelas, sehingga setiap solusi aman, skalabel, dan mudah dioperasikan.',
       'sutrisno.p1': 'Beliau mendampingi tim penjualan sejak percakapan pertama, memahami kebutuhan setiap pelanggan, dan menjelaskan bagaimana layanan internet, layanan terkelola, serta solusi cloud dan AI SpaceHost dari SpaceNet dapat membantu.',
       'sutrisno.p2': 'Beliau menyiapkan presentasi produk, demo, dan proposal, serta bekerja sama dengan Solutions Architect agar setiap penawaran jelas, akurat, dan siap diimplementasikan.',
+      'partners.title': 'Mitra Kami',
+      'partners.desc': 'Kami bekerja sama dengan penyedia jaringan dan infrastruktur tepercaya serta institusi pendidikan untuk memperkuat layanan kami, menghadirkan konektivitas yang andal, dan mengembangkan talenta digital di Kalimantan Timur.',
+      'partners.edu': 'Mitra Pendidikan',
+      'partners.tag': 'Mitra Strategis',
       'asep.p1': 'Dengan latar belakang akademik di bidang ilmu komputer, beliau memimpin pengembangan portofolio produk PT Space Network Mediatama di bidang jaringan, cloud, dan kecerdasan buatan.',
       'asep.p2': 'Beliau menerjemahkan kebutuhan pelanggan menjadi solusi yang tepat guna, mulai dari layanan internet dan jaringan terkelola hingga layanan VPS, LLM &amp; AI, serta agentic AI dari SpaceHost, sehingga setiap produk andal, skalabel, dan siap untuk masa depan.',
       'azar.p1': 'Beliau membangun dan menjaga hubungan dengan pelanggan bisnis, korporasi, dan institusi, membantu mereka menemukan solusi konektivitas, layanan terkelola, dan cloud yang tepat.',
